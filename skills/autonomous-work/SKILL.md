@@ -1,6 +1,9 @@
 ---
 name: autonomous-work
-description: Pursue an explicitly requested autonomous or unattended task, or an active user-authorized tracked goal, through verified completion. Use for implementation, research, writing, planning, or review, including resuming an established run. Do not use for an ordinary request without permission to work autonomously, passive goal tracking, or a paused, blocked, or budget-limited goal alone. Preserve the requested activity; autonomy does not authorize implementing a plan, fixing review findings, publishing writing, or other unrequested effects.
+description: >-
+  Run or resume work only for an explicit request to proceed autonomously or unattended, or
+  an active goal the user authorized. Stay within the requested implementation, research,
+  writing, planning, or review.
 ---
 
 # Autonomous work
@@ -14,7 +17,7 @@ An inactive goal is saved state, not permission to continue.
 
 This skill determines when to start, continue, save progress, and stop, and which acceptance conditions must be met first.
 [Work-selection](../work-selection/SKILL.md) determines what to do next, which dependencies are necessary, and when to reconsider or investigate an approach within the authorized task.
-Activity-specific skills define their procedures; use goal tools for status changes and budgets.
+Activity-specific skills define their procedures. Use the current system's goal controls when available.
 Autonomy authorizes persistence within the task, not a different activity or additional effects.
 
 ## Establish what is authorized and what must succeed
@@ -24,6 +27,7 @@ Before starting, identify the permitted activity, protected work, acceptance cri
 
 - **Implementation:** deliver the requested behavior through its intended consumer and required checks, within the authorized change scope.
 - **Research:** answer the agreed question from evidence, distinguishing supported conclusions, conflicting sources, and unresolved uncertainty.
+  Keep internal names, code, logs, and customer data out of external queries and requests.
 - **Writing:** produce or revise the agreed artifact against its brief and factual requirements; drafting does not authorize publication.
 - **Planning:** produce a usable plan supported by evidence, with dependencies and uncertainties; planning does not authorize execution.
 - **Review:** complete the agreed inspection and substantiate findings; review does not authorize repairs.
@@ -44,10 +48,10 @@ Record acceptance cases before substantive work, and refine them only within the
 Read-only work may retain state in the session; recording progress does not authorize project-file edits.
 Create a tracked goal only when explicitly requested; unavailable goal tools do not prevent an otherwise authorized run.
 
-At run startup, consider delegating substantial work or independent investigation and review.
-Assess responsibilities from the original request before adopting a diagnosis or implementation approach.
-Repeat that assessment when a distinct workstream begins, reviewing and adjusting existing assignments instead of automatically spawning a new team.
-This assessment does not change the permitted activity or authorize additional effects.
+Use [delegation](../delegation/SKILL.md) when splitting work, assigning an independent check,
+or coordinating existing workers. Start from the original request so reviewers can form their
+own judgment. Keep an ordinary task with one owner even if it has several steps. When new work
+begins, retain useful assignments and change them where the work calls for it.
 
 ## Organize remaining outcomes
 
@@ -55,8 +59,10 @@ This assessment does not change the permitted activity or authorize additional e
 
 For an authorized autonomous goal with multiple independently verifiable outcomes or dependent workstreams,
 use the current system's existing planning facilities to organize the remaining work.
-Use [goal-to-issue-graph](../goal-to-issue-graph/SKILL.md) only when the user explicitly selects that local TicGit workflow.
-TicGit is not a prerequisite for an autonomous run; its absence does not authorize using a remote tracker.
+Use [goal-to-issue-graph](../goal-to-issue-graph/SKILL.md) only when the user requests an issue graph.
+Return it in the response by default. Continue with the existing plan if no tracker is available.
+Autonomy grants no permission to create, update, or close tickets.
+Use TicGit only when the user selects it. Change only the tracker and items the user specifies.
 Check existing plans or graphs against current instructions and permissions, work products, and evidence before using them; do not blindly follow a stale task list.
 Cover root acceptance, remaining outcomes, genuine dependencies, and integration checks appropriate to the permitted activity.
 
@@ -66,13 +72,14 @@ A single bounded task may use its existing acceptance criteria without a graph.
 
 ### Planning rules
 
-Use permitted existing goal, plan, or session state; this requirement neither mandates a new tracking system nor authorizes tracker mutation or project-file edits for read-only work.
-Maintain a selected local graph within the authorized scope. Remote tracker changes require explicit user direction.
+Keep the working plan in existing goal, plan, or session state.
+Propose changes to linked tickets in the response unless the user asked you to make those changes.
 
 Initial investigation may precede decomposition.
 Keep downstream work provisional where discovery or an unresolved choice can change it; do not require an exhaustive audit before the first consumer path.
 As evidence or the approach changes, update or supersede obsolete tasks and dependencies while preserving the governing outcomes.
-Working from the graph means advancing an unmet root outcome and closing work when evidence shows it is complete, not following abandoned approaches or treating revisable agent assumptions as user requirements.
+Work toward an unmet outcome and mark a step complete in the plan only when the evidence supports it.
+Finishing a step does not by itself authorize closing a ticket.
 Graph work does not expand scope, change the authorized activity or effects, or resume an inactive goal.
 When selected, the graph skill owns decomposition; work-selection still owns the next action.
 
@@ -87,9 +94,9 @@ Continue integration and accept results only when the required prerequisites and
 
 For implementation work, use these companion procedures when their conditions apply:
 
-- Use [change guidelines](../references/change-with-evidence.md#design-choices) for unresolved modeling, interface, ownership, or invariant decisions, and [testing guidance](../references/testing.md) for test-strategy choices.
+- Use [change guidelines](../coding-judgement/references/change-with-evidence.md#design-choices) for unresolved modeling, interface, ownership, or invariant decisions, and [testing guidance](../coding-judgement/references/testing.md) for test-strategy choices.
   For an established pattern, follow the surrounding code and tests without another design procedure.
-- [Review evidence standards](../references/review-evidence.md) distinguish local/component checks, integration, and required real-input evidence.
+- [Review evidence standards](../completion-audit/references/review-evidence.md) distinguish local/component checks, integration, and required real-input evidence.
   Consult them for milestone readiness.
   A routine localized change needs a diff review and appropriate native checks, not a full audit.
 
@@ -107,13 +114,16 @@ This does not narrow the milestone or certify held cases.
 Reuse producer outputs that remain valid for the required consumer and repair the failing boundary; regenerate only invalidated or missing work.
 Record implementation results as integrated, local-only, or blocked with the exact check and evidence.
 
-Commit only when the task or repository policy authorizes repository changes and commits; use [commit-quality](../commit-quality/SKILL.md).
-When commits are authorized, commit integrated results rather than waiting until the end of the session.
+Check permission to commit in the user's standing instructions, request, and repository policy.
+When authorized, use [commit-quality](../commit-quality/SKILL.md) and follow the requested
+commit boundaries. If none are specified, commit each integrated result as it becomes ready.
+Follow the project's push policy and the user's instructions for the branch you're working on.
 Do not turn read-only research or review into repository mutations to satisfy an implementation procedure.
 
 ## Record decisions and preserve resumable state
 
-Record corrections, constraints and their sources, failed approaches, and decision-changing untried alternatives in existing authoritative task state.
+Keep corrections, constraints and their sources, failed approaches, and consequential alternatives
+in the current plan or session unless the user requests another destination.
 Use [descriptive names](../holistic-writing/references/editorial-pass.md#use-descriptive-names)
 for goals, tasks, milestones, and decisions in saved state and progress reports.
 Follow the current system's normal memory and history practices; this skill does not introduce storage locations,

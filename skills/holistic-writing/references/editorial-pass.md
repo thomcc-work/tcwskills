@@ -5,7 +5,7 @@ Bring the artifact (or, for creation, the material it must explain), the establi
 The caller decides when the pass is needed; this reference does not start another end-to-end workflow.
 Reuse that context rather than reconstructing the investigation or reopening settled design decisions.
 For documentation, prose source, agent instructions, and public discussions or comments,
-follow [Documentation conventions and placement](../../references/documentation-placement.md).
+follow [Documentation conventions and placement](documentation-placement.md).
 If missing context would materially change the result, resolve that gap from authoritative inputs or ask rather than inventing an audience or authority.
 If no caller has established the artifact and context, start with [holistic-writing](../SKILL.md).
 
@@ -40,6 +40,13 @@ Readers skim headings, search for terms, skip familiar material, and return to e
 Read the whole artifact to assess it, then trace the paths its readers are likely to take for their tasks.
 Check whether they can recognize where to go and understand what they find without having read every preceding word.
 A reference can serve a reader who wants one answer; an argument may need sustained reading to develop its thought.
+
+For a finding about usability, compare the current text and the proposed change on the same task
+with the tools and inputs the reader actually has.
+What would the reader find, understand, decide, or do more reliably?
+Distinguish observed improvements from predictions.
+If the only difference is conformity to a convention, leave the suggestion out.
+A review can conclude that no changes are needed.
 
 ### Establish what the evidence supports
 
@@ -147,6 +154,10 @@ Stay within the supplied evidence; do not invent missing product facts or treat 
 For an explanatory distinction, identify what it helps these readers understand or decide.
 If neither side changes their understanding or choice, it is a distinction without a difference: remove or rework it when writing, and count its wasted attention or false emphasis against the prose when reviewing.
 A corrective contrast needs a plausible misconception and an explanation that gives these readers reason to reconsider; do not invent confusion to defend it.
+Before telling readers they do not need something, ask what would lead them to think they do.
+"No Z3 required" introduces a concern if the setup never mentions Z3.
+"Build the wheel and stop before installing it" helps when the linked guide covers both steps
+and the check only needs the wheel file.
 
 ### Develop explanations and mechanisms
 
@@ -154,6 +165,8 @@ Read forward using the intended reader's assumed background and what the documen
 Supply enough context for each passage to make sense when the reader reaches it; develop the connection locally or move its explanation earlier.
 Explain the property that makes a technical detail relevant, not just its name.
 For a mechanism the reader needs to understand, show why one step leads to the next.
+If readers need to apply the explanation beyond its examples, could they predict what happens
+in an unfamiliar case?
 For a loop, walk through one iteration and explain why it leaves the condition for another iteration intact.
 Numbered steps, source links, and words such as “therefore” do not supply a missing relationship.
 If an essential connection is unsupported, identify that specific gap rather than inventing evidence or retreating to disconnected facts.
@@ -195,12 +208,21 @@ Preserve effective voice, deliberate casing, fragments, idiom, and precise terms
 Voice also lives in particular attention, selection, connections, and implications, not only verbal personality.
 Apply vocabulary bans by meaning rather than word matching.
 
-Read headings on their own: what subject or task would a reader expect under each one?
-Compare that promise with what the section actually does; regroup or rename when they differ.
+Read the title, summary, headings, captions, bold bullet openings, and verdicts on their own.
+Would a reader skimming the text draw a stronger conclusion than the full text supports?
+Include any condition that limits a conclusion where readers first encounter it.
+When revising a conclusion, check every place that states or implies it.
+For a lookup reference, a topic label can be enough to help readers find the answer.
+For an argument, use headings that convey the important finding or distinction.
+
+Compare what each heading promises with what its section actually does. Regroup or rename when they differ.
 For example, a section about reporting a decision should describe the expected response, not introduce criteria for making the decision.
 Preserve needed lookup paths, not necessarily existing headings or section boundaries.
 
-Shape each paragraph around a developing thought, contrast, or reading effect; sharing a broad topic is not enough to bind sentences together.
+When clear sentences make a difficult paragraph, [follow what each one picks up from the last](reading-examples.md#follow-the-unchanged-output).
+If its closing sentence sounds conclusive, [try a literal paraphrase](reading-examples.md#paraphrase-the-takeaway).
+Keep a summary when it helps the reader use or remember what came before.
+Read a revised sentence from the start to catch a [misleading first reading](../../tighten-prose/SKILL.md#test-the-first-reading).
 
 Preserve governing requirements, authority, priority, conditions, exceptions, commands, paths, defaults, and validation.
 Moving an unconditional rule under “When tests fail” makes it appear conditional even if its words do not change.

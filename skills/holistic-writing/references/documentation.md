@@ -5,7 +5,7 @@ It supplements the guidance for writing complete documents; it does not start a 
 Routine additions to an established section need validation of changed text and links, not a review of the complete document.
 Use `readme-writing` for an introductory README; it remains independently usable.
 Use `reorganize-docs` for existing page splits, renames, consolidation, archives, or navigation redesign.
-Follow [Documentation conventions and placement](../../references/documentation-placement.md),
+Follow [Documentation conventions and placement](documentation-placement.md),
 even when keeping the existing destination.
 
 ## Establish the reader's task
@@ -49,6 +49,12 @@ Preserve exact commands, interfaces, paths, conditions, exceptions, and links ne
 ## Validate the reader's workflow
 
 Follow the intended reader's route from its starting state through the task or lookup to the expected result.
+On the first skim, can readers tell which steps apply and what to do next?
+Organize instructions around what readers want to do and what they already have.
+For example, if previewing a book requires only mdBook, lead the preview instructions with
+`mdbook serve`. Put setup for the dictionary and runtime needed to check all examples on the
+page for running those checks.
+
 Check that prerequisites arrive before dependent actions and warnings before their hazards.
 Check which pages are authoritative, which versions are supported, what limitations apply, and which decisions remain unresolved.
 Successfully following the links and steps does not substitute for judging how the complete document reads.

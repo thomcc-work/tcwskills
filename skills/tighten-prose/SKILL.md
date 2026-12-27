@@ -1,20 +1,22 @@
 ---
 name: tighten-prose
-description: Polish wording, diction, sentence rhythm, repetition, and local clarity in existing prose. Use for explicit local edits to sentences or short passages within an established explanation, including docs, reports, specifications, prompts, instructions, and skills. Do not use for whole-artifact editorial judgment, restructuring, developing missing explanations, or consolidating policies. Do not apply to code, generated files, or machine-owned data.
+description: >-
+  Polish wording, rhythm, and clarity in short passages of existing prose, including docs,
+  prompts, and skills. Skip generated files and policy consolidation. Use holistic-writing for
+  whole texts or missing explanations.
 ---
 
 # Tighten prose
 
-Improve the requested passage within its established purpose, meaning, and explanation.
-Local scope limits the changes, not the context you may read to make them well.
-A polished passage does not establish that the whole artifact works.
+Revise the requested passage within the explanation it belongs to.
 
 ## Revise locally
 
 1. Read the requested passage and enough surrounding text to understand its reader, intended voice, and role.
    Do not expand a local request into a document-wide rewrite.
-   When editing prose source, follow the [documentation conventions](../references/documentation-placement.md).
-2. Improve the wording and cadence; remove repetition, vague phrasing, and canned rhetoric where they weaken the passage.
+   When editing prose source, follow the [documentation conventions](../holistic-writing/references/documentation-placement.md).
+2. Improve wording and cadence. Use the [worked editing techniques](#work-on-the-reading-problem)
+   when a sentence takes two readings, a paragraph loses its subject, or its takeaway feels empty.
    Join, split, or rewrite sentences when they read better, not merely to shorten them.
    Preserve useful emphasis, precise domain terms, deliberate casing, fragments, and idiom.
    Apply vocabulary bans by meaning rather than word matching.
@@ -26,13 +28,37 @@ A polished passage does not establish that the whole artifact works.
    Do not remove evidence or requirements, invent facts, move sections, or change the explanatory plan.
 4. Read the complete revised passage in context and compare it with the original as prose.
    Restore anything that sounded better before; leave the passage unchanged if no edit earns its cost.
-   Explain consequential choices and any unresolved issue, not an edit count.
+   Explain consequential choices and any unresolved issue.
 
-If the problem requires different content, organization, or a developed explanation, flag the broader work rather than trying to solve it through wording alone.
-Use a dedicated skill when it owns the requested work; otherwise use `holistic-writing`.
-Do not claim the whole artifact has passed editorial review.
+If the problem requires different content, organization, or a developed explanation, flag the broader work.
+Use a dedicated skill when it covers the requested work. Otherwise use [holistic writing](../holistic-writing/SKILL.md).
+Keep your conclusions within the passage you reviewed.
 
-## Example: name the distinction directly
+## Work on the reading problem
+
+### Test the first reading
+
+Read the sentence from the beginning and notice where a reader could take it the wrong way.
+In "The files copied to the staging directory replaced the originals," *copied* can look like the main
+verb until *replaced* arrives. Compare "The files that were copied to the staging directory replaced the
+originals." The extra words tell the reader how to read *copied* before they reach *replaced*.
+Keep a shorter form when it reads cleanly the first time, as in "Open the files listed below."
+
+### Follow the subject through the paragraph
+
+When clear sentences form a difficult paragraph, look at their openings. What does each sentence pick up
+from the preceding one, and what does it introduce? Try putting the connection near the beginning and
+saving the important new information for the end. Even a switch to passive voice can help the reader
+keep following the same subject. Compare both versions in context.
+See the [build example](../holistic-writing/references/reading-examples.md#follow-the-unchanged-output).
+
+### Test an apparent takeaway
+
+When a sentence sounds like a maxim or insight, restate it in plain, literal words. What does it add?
+If it only gives the preceding sentences the sound of a conclusion, try reading the paragraph without it.
+See the [caching example](../holistic-writing/references/reading-examples.md#paraphrase-the-takeaway).
+
+## Name the distinction directly
 
 > SQLite’s in-process architecture, for example, represents a different paradigm from a daemon-based database design.
 

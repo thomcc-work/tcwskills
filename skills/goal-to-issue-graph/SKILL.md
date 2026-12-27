@@ -1,46 +1,39 @@
 ---
 name: goal-to-issue-graph
-description: Turn a brief or broad goal into a local TicGit issue graph with observable acceptance conditions for the goal, tickets with defined scope and stopping conditions, justified dependencies, and integration checks. Use only when the user explicitly selects this skill or requests a local TicGit issue graph. Not for working out one ticket's implementation path, choosing an architecture, ordinary execution of an already coherent ticket, a single difficult debugging problem, slow commands alone, or tracker operations alone.
 disable-model-invocation: true
+description: >-
+  When explicitly requested, break a goal into tasks with acceptance criteria, dependencies,
+  and integration checks, or review an existing issue graph. Return the graph in the response
+  unless the user requests another destination.
 ---
 
 # Goal to issue graph
 
-Use only when explicitly selected by the user, including in systems that do not enforce the invocation metadata.
-An ordinary planning or implementation request does not select this workflow.
+Use this skill only when invoked or when the user asks for an issue graph, including after a design interview.
+Ordinary planning or implementation does not require one.
+
+Draft the graph in the response. Each ticket below is a proposed unit of work.
+One existing work item can cover the entire graph.
+Invoking this skill or approving a design grants no permission to write tickets or start implementation.
+Only change a tracker when the user specifies the destination and scope of the changes.
+Use TicGit only if explicitly selected. Never substitute a remote tracker for an unavailable local one.
 
 The purpose of an issue graph is to enable sustained, substantive work without repeated human feedback.
 Ask consequential questions requiring human judgment up front; investigate discoverable facts instead of asking the human to supply them.
 For material uncertainty that execution must resolve, specify bounded investigations, how their results change the next action, and when to reconsider or stop the affected approach.
 Identify unavoidable later human-feedback points without making independent work wait for them.
-This purpose does not authorize execution.
 
 Work backward from the promised result, not forward from the current implementation's limitations.
 A graph is useful only if completing its tasks establishes the user's goal without redefining success.
 
-Work through the numbered stages in order because each makes a different promise.
-First recover the goal and inspect the actual problem (§§1–2); then fix the root's success conditions while translating current knowledge into bounded tickets (§§3–4).
-Those tickets may change as discovery resolves uncertainty, but completing them must continue to satisfy the root issue's requirements.
-Next connect their outputs with justified dependencies and add applicable integration, quality, and maintenance work (§§5–6); review whether the whole graph can establish the root outcome (§7); create or update it in the selected local store (§8); then hand it off.
-A ready graph is a plan for product work, not evidence that the product already succeeds.
+First recover the goal and inspect the problem (sections 1 and 2).
+Define success for the goal and break it down into tasks (sections 3 and 4).
+Identify dependencies and the work needed for integration, quality, and maintenance (sections 5 and 6).
+Check that completing the proposed tasks would achieve the goal (section 7).
+Deliver the graph and record only the changes the user requested (section 8).
 
-This skill owns decomposition, graph review, and direct creation or revision of local TicGit issues for the authorized project work, not implementation.
-Use [TicGit](../ticgit/SKILL.md) for tracker operations and follow its local-use and remote-operation boundaries.
-Use one explicitly selected local store for the task, including tasks spanning multiple repositories.
-If none has been selected, ask the user which existing store to use; do not infer it from the current directory.
-The store may belong to a participating repository or a dedicated local planning repository.
-Identify the affected repositories in each ticket. The store's repository does not select a remote issue tracker.
-If TicGit or the selected store is unavailable, report that the local graph cannot be persisted.
-Continue other authorized work using the current system's existing planning facilities; do not install TicGit,
-initialize a store, or fall back to a remote tracker automatically.
-Inspect the existing graph and reuse matching issues.
-Selecting this workflow authorizes local graph creation and revision within the requested scope;
-do not require separate approval for each ticket. A review, read-only, or proposal-only request still forbids mutation.
-Reading remote issues as context does not authorize importing or publishing them.
-Imports, metadata transfer, and remote issue changes remain separate, explicitly requested operations with
-a verified source or destination and scope.
 Use `implementation-plan` when explicitly asked to work out or review one ticket's implementation plan.
-An already-actionable ticket needs no separate plan; keep any needed implementation detail in its existing record rather than a parallel artifact.
+An already-actionable ticket needs no separate plan.
 Represent an unsettled architecture as a decision task; use [independent design deliberation](../architecture-design/references/deliberation.md) when design selection is also authorized.
 
 ## 1. Recover the governing goal
@@ -90,8 +83,8 @@ Keep those requirements stable as discovery changes that route.
 Preserve governing requirements, not every acceptance condition introduced by an earlier plan.
 When an approach changes, remove or supersede obsolete intermediate milestones and dependencies while retaining the required results and their acceptance conditions.
 Check that the replacement can achieve the root outcome without first completing the abandoned approach.
-When closing an issue because it was cancelled, duplicated, superseded, or closed for administrative reasons, record that its work was not completed, with a reason and successor where applicable.
-Update consuming dependencies; a closed-but-unmet prerequisite cannot count as successful completion.
+If an issue was cancelled, duplicated, or superseded, show how that affects dependent work.
+A closed prerequisite counts only if its required result exists.
 Finishing the initial task list is not permission to shrink the population or weaken required acceptance.
 Separate completion of the planning request from completion of the planned product.
 
@@ -148,7 +141,9 @@ Each ticket needs enough detail for another agent to act without reconstructing 
 
 ### Acceptance and completion evidence
 
-Acceptance criteria make the ticket's expected result checkable, and closing the ticket must show that those criteria were met on the revision being closed.
+For a draft, describe what each check must establish. Leave the results pending.
+The following checks on evidence and revisions apply when evaluating completed work.
+They do not authorize running the plan or closing tickets.
 For each criterion, identify its current wording, the result that tests it, the revision that result supports, and the acceptance decision by whoever is responsible for closing the ticket.
 Use the existing ticket fields and applicable evidence to make that chain inspectable; do not create parallel records just to restate it.
 
@@ -232,12 +227,18 @@ Do not make every component wait for an unrelated population-wide acquisition ta
 Conditional or synthetic fixtures may test predicates but cannot replace required evidence from actual cases.
 
 Allow independent preparation where possible.
-When a required dependency becomes concrete during discovery, update the graph rather than concealing it in prose or pretending the original graph was exhaustive.
+When discovery reveals a new dependency, include it in the proposed graph.
 
 ## 6. Include integration, quality and maintenance where required
 
 Assign these checks to graph work; do not execute implementation or product acceptance without authorization.
 Reuse existing inspection and measurement evidence where valid.
+
+When a change affects what users can do, include any needed documentation update in the ticket
+that delivers the behavior. For example, if cancelling a job will also cancel its pending retries,
+the ticket should require checking the command reference against the implemented behavior and
+updating it before closure. While the change is still planned, keep that decision in the ticket
+or its linked proposal. The command reference describes what the command does today.
 
 ### Plan an early end-to-end path
 
@@ -297,6 +298,14 @@ A structurally valid graph does not prove that all required work is included, th
 Check whether the planned completion rules correctly handle a previously excluded item, a missing fixture, an allowed alternative route, an interaction failure and a routine update where applicable.
 Could every listed ticket close while the promised outcome still fails?
 If yes, repair the acceptance or missing work rather than adding vague “review everything” tickets.
+
+Now try omitting a group of related tickets. What required result or evidence would be missing?
+A representation rewrite may need a migration, adapters, cache changes, and tests. All four tickets
+can be real dependencies of the rewrite even if a smaller change meets the original goal without it.
+If the cheaper approach still delivers the result, remove the unnecessary work from the proposed
+graph or mark it optional and update the affected dependencies. Keep any required verification and
+maintenance work.
+
 Use independent review when consequential scope or dependency judgment remains uncertain, not as a mandatory ceremony for a small obvious graph.
 If working without subagents, review the graph directly and state any remaining uncertainty,
 without claiming independent evidence.
@@ -308,20 +317,35 @@ Remove unnecessary matrices, copied bodies, hashes and validation reports withou
 State how changes to governing instructions, inputs, interfaces or integrated outputs invalidate affected evidence.
 Final acceptance must concern the same current inputs and product; reuse unaffected evidence instead of rerunning everything by habit.
 
-## 8. Create or update the local issue graph directly
+## 8. Deliver the graph
 
-Create or reuse the root and bounded outcome issues directly in the selected local TicGit store, unless the request is for review, read-only, or proposal-only work.
-Keep the graph, dependencies, and acceptance records in those issues; link existing authoritative specifications and evidence rather than copying them.
-Do not require an intermediate Markdown plan, writeup, or separate materialization approval.
-Files needed as CLI input are transport, not a second maintained plan.
-Add an index, diagram, or other representation only for a concrete consumer, and derive it from the tracker rather than maintaining competing graphs.
+Return the proposed tasks, their dependencies, and the checks that establish completion.
+Use short descriptive titles to refer to tasks that have no tracker IDs.
+For work across repositories, name the affected repositories on each task and identify where
+to check the combined result.
+A request for a draft, plan, or review ends with the response or requested document.
 
-Use actual issue IDs for dependency operations and pair them with descriptive titles in handoffs.
-Read back the actual bodies, links, and dependency edges before claiming creation or revision succeeded.
-Record shared requirements and interface guarantees once in the root issue or link to where they are already defined from affected children.
-Issue creation does not authorize implementation beyond the existing task, tracker initialization, or tracker administration.
-If local tracker access is unavailable, report the blocked tracker step without claiming it happened.
-Continue other authorized work using existing planning facilities; do not substitute a remote tracker or a new maintained plan.
+### When the user asks to change tickets
+
+Verify the intended tracker, project or repository, and which changes the user requested.
+Reading a ticket for context grants no permission to import it, edit it, or publish its contents.
+For example, adding a plan to one Azure DevOps work item does not authorize creating child
+items or filing the same tasks on GitHub.
+If the destination or scope is unclear, return the draft and ask only about the missing decision.
+
+For [TicGit](../ticgit/SKILL.md), use one existing local store selected by the user.
+If none was selected, ask which one to use, even for a single repository.
+If the tool or store is unavailable, return the proposed graph and explain what couldn't be saved.
+Do not install tools, initialize a store, or switch trackers automatically.
+Imports, sync, and publication each require their own explicit authorization.
+
+For external trackers, keep internal project names, links, logs, and proprietary details out
+of searches and ticket text.
+Check existing tickets for overlap. Reuse matching tickets within the authorized scope.
+Record shared requirements once and link to them from dependent tickets.
+Use real issue IDs for dependency operations. Verify the saved bodies and links before reporting
+success. After a failed write, inspect what was recorded before retrying.
+Keep one authoritative graph. Do not maintain a second copy of the filed tickets.
 
 ## Cross-domain check
 
@@ -335,6 +359,6 @@ An explicitly permitted alternative representation can satisfy coverage only whe
 ## Handoff
 
 Provide the root issue's requirements, tickets with defined scope and stopping conditions, explained dependency edges, acceptance criteria connected to their checks, and material unresolved decisions.
-Name who is responsible for execution and closing issues, and where the authoritative record of criteria and evidence is kept; leave checks not yet run explicitly pending.
+Name the owner and location of the acceptance evidence when known. Leave checks not yet run explicitly pending.
 State inspected and unexamined scope, whether the graph can expand through discovery, what validation actually ran, and whether tracker IDs exist.
 Do not report planned checks as executed or the product as complete because its graph is ready.

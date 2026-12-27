@@ -1,6 +1,8 @@
 ---
 name: creative-inquiry
-description: Explore a task's purpose, assumptions, and unexpected connections to discover possible approaches. Use for open-ended design, writing, research, or brainstorming; when purpose, assumptions, or framing need exploration; or when the user questions whether we are solving the right problem. Use work-selection before adding another substantive prerequisite, workaround, or diagnostic round to an existing approach. Do not use for precise, settled edits.
+description: >-
+  Explore purpose, assumptions, framing, and possible approaches in open-ended design, writing,
+  research, or brainstorming. Also use when the user asks whether we're solving the right problem.
 ---
 
 # Creative inquiry
@@ -48,6 +50,10 @@ Leave room for a hunch before you can fully explain it. Try an inversion, a stra
 
 ## Go looking
 
+Keep private project names, source, customer data, internal URLs, and logs out of external requests.
+Search for public concepts and documented behavior. Use approved internal sources for questions
+that depend on proprietary details, including when delegating the research.
+
 For an estimate or feasibility question, start with source inspection and return an assessment with its assumptions and uncertainties.
 For these requests, executable experiments need separate authorization unless the user already requested verification.
 If inspection leaves a material uncertainty, propose the smallest experiment and state which result would change the estimate or recommendation.
@@ -90,4 +96,6 @@ Follow the underlying task's scope and authorization throughout. For a private r
 
 Finish with the result and the reasoning that makes its important choices understandable. Preserve useful uncertainty and promising open questions without making the user reconstruct your whole search. The completed work should stand on its own; the conversation can remain open.
 
-For further perspectives on representation, analogy, and learning through making, consult [perspectives](references/perspectives.md). For evaluating this skill, use [behavioral checks](references/behavioral-checks.md).
+For further perspectives on representation, analogy, and learning through making,
+consult [perspectives](references/perspectives.md).
+Before preparing an evaluation of this skill, read [behavioral checks](references/behavioral-checks.md).

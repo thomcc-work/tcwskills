@@ -1,13 +1,16 @@
 ---
 name: dependency-review
-description: Review third-party dependencies and externally sourced tooling when a task proposes adding, updating, replacing, pinning, or vendoring a library, package, framework, plugin, action, CLI, toolchain, binary distribution, container image, or package manager. Do not use merely to inspect or use an unchanged existing dependency, action, tool, binary, or image.
+description: >-
+  Review proposed additions, updates, replacements, pins, or vendoring of third-party dependencies
+  and tools. Includes libraries, frameworks, plugins, actions, CLIs, toolchains, binaries,
+  container images, and package managers.
 ---
 
 # Dependency Review
 
 ## Establish need and installation path
 
-Apply [decision authority](../references/change-with-evidence.md#decision-authority)
+Apply [decision authority](../coding-judgement/references/change-with-evidence.md#decision-authority)
 when establishing why the dependency is needed.
 
 For review-only work, inspect available evidence and recommend whether to proceed.
@@ -28,6 +31,10 @@ Before selecting or changing a dependency or external artifact, identify the sou
 Trace the proposed update to its intended consumer; changing test dependencies does not establish that the deployed software uses the new version.
 
 ## Review and verify
+
+Check internal packages and forks through approved internal sources.
+For public research, use upstream names and versions. Keep private package names, manifests,
+lockfiles, and internal dependency graphs out of external searches and services.
 
 Review its source scope, maintenance activity, release provenance, known security concerns, and compatibility in proportion to its authority and risk.
 Prefer primary sources; inspect the source when the dependency is small or receives significant authority.

@@ -1,6 +1,9 @@
 ---
 name: reorganize-docs
-description: "Restructure existing project documentation or navigation, or review how its pages are organized and linked without editing. Use for organizing documentation, consolidation, splits, renames, archives, and reviewing how readers find linked documents. Not for choosing where a new paragraph or section belongs, polishing wording alone, or checking whether a documentation site builds or renders correctly."
+description: >-
+  Restructure existing documentation or review how readers find and navigate it. Includes
+  consolidation, splits, renames, archives, and links between pages. Skip placement of a single
+  new passage.
 ---
 
 # Reorganize Documentation
@@ -15,7 +18,7 @@ Skip Plan, Edit, and verification of changes not made; a review request does not
 
 Within the selected documentation scope, discover and follow the target repository's development lifecycle, documentation entrypoint, prose and ownership rules, source-of-truth policy, and guidance for repository-local skills.
 Read the nearest index for every documentation subtree in scope.
-Follow the [documentation conventions](../references/documentation-placement.md) when editing.
+Follow the [documentation conventions](../holistic-writing/references/documentation-placement.md) when editing.
 
 Use the relevant skill or procedure for specifications, generated documentation, or public docs.
 Use the [shared editorial pass](../holistic-writing/references/editorial-pass.md) to review the complete text when prose has been substantially revised.
@@ -106,7 +109,10 @@ Do not turn a historical decision into current policy without verifying that it 
 - Expect introductions, relative links, headings, and statements about which pages define rules to change. Investigate unexplained omissions rather than automatically restoring old detail.
 - Read each common starting page alone first;
   confirm it still contains every rule needed to begin, decide, act safely, stop, and validate
-- Then follow its links and judge whether readers can more easily choose the material needed for their circumstances, not merely reach it
+- Follow the links and check whether readers can tell which material applies to their circumstances.
+  When a procedure moves, read the new instructions without the old page.
+  Can readers find the next action, the evidence it depends on, and how to tell when the work is done?
+  A ticket can cite a retired checklist as history but should stand on its own.
 - Run the smallest format-specific lint or compile check for each affected part of the documentation
 - Inspect the final diff for formatting-only churn and unrelated files
 - Obtain review of the current changes when they are broad, affect several areas, or move where policies are defined

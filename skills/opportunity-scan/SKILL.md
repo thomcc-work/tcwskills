@@ -1,23 +1,20 @@
 ---
 name: opportunity-scan
-description: Find the highest-leverage project improvement without anchoring on recent changes, current work, churn, or problems that have already been fixed. Use for broad codebase improvement, project opportunity scans, and deciding what to work on next; not for designing a solution within an already-selected area.
+description: >-
+  Scan a project broadly to find the most valuable improvement or choose what to work on next.
+  Look beyond recent changes and current work. Use work-selection to reconsider a step within an
+  existing task.
 ---
 
-# opportunity-scan
+# Find a project improvement
 
-## Purpose
+When asked what to improve next, look across the project before concentrating on the latest diff,
+the open branch, or the subsystem already under discussion. Recent activity tells you where people
+have spent time. To recommend more work there, find evidence of a problem that still matters.
 
-Find high-leverage opportunities across an entire software project without anchoring on whatever was touched most recently.
-
-Use this skill for broad goals such as “make this project better”, “what should I work on next?”, or “find the highest-leverage improvement”. Its job is to choose *where to look*, not to design the solution.
-
-## Core rule
-
-Recent activity is evidence of attention, not evidence of importance.
-
-Do not begin from the latest commits, current diff, open branch, or the subsystem already occupying the parent conversation. First build a coarse map of the project and deliberately search across it.
-
-Do not limit possible improvements to open issues, TODOs, roadmap items, or recent work. First identify improvements that are not already explicitly tracked. Afterward, consult tracked work to detect overlap, supporting evidence, or neglected known problems.
+First look for improvements the project hasn't already identified. Then consult issues, TODOs,
+and roadmap items to catch duplicates, find supporting evidence, or recover a known problem that
+has received little attention.
 
 ## Inputs
 

@@ -1,6 +1,9 @@
 ---
 name: skill-authoring
-description: Create or evaluate portable agent skills, including existing or proposed discovery triggers, scope, workflows, and supporting package structure. Use for substantive skill changes, skill critique, replacing instructions with a skill route, changing when a caller invokes a skill, or diagnosing ambiguous guidance, bad routing, and missing decision rules. Not for an isolated missed instruction or localized additions, wording edits, paragraph moves, or link fixes that preserve discovery and behavior. Use holistic-writing for whole-artifact editorial review and tighten-prose for bounded local polishing.
+description: >-
+  Create, critique, or substantively change agent skills, including their triggers, scope,
+  workflows, and package structure. Use when changing how a skill is selected or what it does.
+  Skip purely editorial fixes.
 ---
 
 # Skill authoring
@@ -12,7 +15,7 @@ Use §1's checks of the guidance's history and purpose when assessing a proposed
 Report supported findings and the smallest useful corrections; a review request does not authorize edits or creation of a replacement skill.
 Consult `spec-review`'s [check for unsupported restrictions](../spec-review/references/non-narrowing.md) when a concrete question concerns supported cases or governing authority, not as another full review.
 For creation or substantive changes, follow the workflow below.
-When writing skill instructions, follow the [documentation conventions](../references/documentation-placement.md).
+When writing skill instructions, follow the [documentation conventions](../holistic-writing/references/documentation-placement.md).
 
 ## 1. Justify the skill
 
@@ -129,8 +132,11 @@ Add other files only when they earn their loading cost:
 Keep the main skill sufficient to choose and begin the workflow.
 Refer to owning skills by name rather than copying their procedures; links to specific sections are optional.
 Say when to read or run each reference, and distinguish its scope from local work.
+Consider what the agent might do before it sees a linked skill or guide, including actions
+batched with the read.
+If the linked instructions would rule out such an action, state that limit beside the link too.
 Preserve referenced triggers and phase boundaries.
-For example, consult [review evidence standards](../references/review-evidence.md) before work without invoking its completion audit.
+For example, consult [review evidence standards](../completion-audit/references/review-evidence.md) before work without invoking its completion audit.
 
 Keep `SKILL.md` procedural and short.
 Move bulky examples or variant detail to directly linked references, read only when needed.
@@ -151,7 +157,10 @@ The name must match the parent directory.
 Use lowercase letters, digits, and single hyphens, with no leading or trailing hyphen.
 Keep the name within 64 characters and the description within 1024 characters.
 Treat the description as routing logic.
-Include the task, trigger contexts, and important exclusions that must be known before loading the body.
+Lead with the task and the circumstances that should trigger the skill.
+Some catalogs cut off long descriptions. Keep procedural details in the body.
+Keep an exclusion in the description only if the positive trigger still matches a plausible
+request that belongs elsewhere.
 
 Add optional frontmatter only when it has operational meaning and every target harness supports it.
 Do not rely on one harness ignoring unknown fields.
@@ -220,12 +229,19 @@ When importing or adapting a guide, inspect inherited workflow advice rather tha
 Remove or qualify recommendations that lack a task or project-workflow reason; command availability does not make an operation required.
 For example, a tracker supporting reviews or specs does not require agents to create them for every change.
 
-Challenge the draft with at least two concrete tasks: one that must trigger it and one nearby task that must not.
-For a skill claiming general-purpose use, include a positive task outside its originating domain.
+Read the description against a request that should load the skill and a nearby request that
+should skip it. For a general-purpose skill, include a request outside its originating domain.
 
 Check that the procedure works without that domain's unstated vocabulary, data model, or workflow.
 Explain domain-specific examples rather than treating them as prerequisites.
-The existing positive task can meet this check; add another only when needed.
+The existing positive task can meet this check.
+
+Also check any expensive conditional step using two requests that both warrant the skill. Change
+the detail that should make the agent take the step in only one case. For example, try "Review this
+spec" on two drafts. One states exactly what readers see after an interrupted refresh. The other
+has been clarified repeatedly in chat, but two passages still suggest different outcomes. Both
+warrant a contract review. Only the second gives the reviewer a reason to try a fresh reader.
+Can the agent tell the cases apart when it needs to choose?
 
 Trace cases where two requirements interact.
 Verify that the instructions produce compatible actions or explicitly resolve the conflict.
@@ -240,7 +256,10 @@ A review procedure in the body does not make the skill discoverable when its des
 
 Before arranging behavioral evidence about a prompt or skill change, read [Behavioral trials](references/behavioral-trials.md).
 This includes observing ongoing work without intervening and paired behavioral or summarization trials; consult it before preparing inputs or contacting an observed agent.
-A textual review does not require a trial and does not establish measured compliance.
+Live behavioral testing is optional unless the user or project requires it; writing a skill does not require a trial.
+A textual review does not establish measured compliance.
+When reducing a behavioral test, check that the smaller case still reaches the same decision
+with the same instructions and reproduces the observed behavior.
 Prefer an independent agent when running behavioral trials.
 If working without subagents, work through the cases directly and report a textual review,
 leaving any required behavioral or independent evidence explicitly unverified.

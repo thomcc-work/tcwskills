@@ -1,16 +1,24 @@
 ---
 name: ticgit
-description: How to use TicGit (`ti`) to track Git-native tickets in a local repository. Use when you need to interface with an existing local TicGit tracker or the user explicitly selects TicGit for the task. Does not select a tracker or authorize remote operations.
+disable-model-invocation: true
+description: >-
+  Inspect or manage local tickets with TicGit (`ti`) only when the user explicitly selects it.
+  Use one selected store across repositories. Sync and remote changes require separate instructions.
 ---
 
 # TicGit Agent Guide
 
-Use `ti` for planning, progress notes, triage, and resolving work within the authorized local tracking task.
+Use `ti` only when the user selects TicGit for this task.
+Its presence in a checkout does not select it.
+Inspecting tickets, drafting a graph, or selecting a store gives no permission to write.
+Limit changes to the tickets and actions the user requested, including comments and state changes.
+Keep all operations local unless the user separately requests a transfer.
 Use plain `ti list` for compact tables, `--markdown` for detailed inspection, and `--json` for programmatic queries.
 Use explicit ticket and writeup IDs; do not rely on current-ticket defaults.
 
-Use the local store selected for the task; verify which repository it belongs to before writing.
-If the store is unclear, ask the user to select it.
+Use one existing local store even when the task spans repositories.
+If the user hasn't selected one, ask which to use. Don't infer it from the current working directory.
+Verify which repository owns the store, including from linked worktrees.
 Check that the installed `ti` supports the commands needed for the task.
 If `ti` or the store is unavailable, report the limitation and continue other authorized work using
 the current system's existing planning facilities. Do not fall back to a remote tracker.
@@ -161,8 +169,9 @@ ti dep <blocker-id> -t <id> --remove
 
 ## Writeups
 
-Use a writeup when the task calls for a versioned draft, not as a required step before creating tickets.
-Create a ticket directly for actionable work; use ticket comments for incremental observations about existing work.
+Use a writeup when the user requests a versioned draft in TicGit.
+An ordinary draft belongs in the response. A request for a draft does not authorize promoting it.
+When asked to file actionable work, create a ticket directly.
 
 Create and inspect a draft:
 
@@ -206,9 +215,10 @@ Do not use `checkout`, interactive UI/editor, or self-update commands.
 
 Local ticket work does not authorize imports, metadata transfer, or remote issue creation, updates, or closure.
 Those operations require explicit user direction and verification of the source or destination and the selected scope.
-Before remote issue changes, verify which repository or project is affected and which issue tracker it uses.
+Before remote issue changes, verify the tracker, project or repository, affected items, and requested changes.
 Do not infer the project's issue tracker from the local store's Git remote.
-`ti sync` pulls and pushes TicGit metadata through Git; it does not synchronize GitHub Issues.
+`ti sync` pulls and pushes TicGit metadata through Git. It does not synchronize GitHub Issues
+or Azure DevOps work items. Permission to push code does not authorize `ti sync`.
 Reading remote issues as context does not authorize importing or publishing them.
 
 A failed or disconnected mutation may already have changed metadata.
@@ -218,6 +228,6 @@ Inspect the affected ticket or writeup before deciding whether to retry; never r
 
 - Use explicit ticket/writeup IDs or unique prefixes.
 - Read existing requirements and clarify missing decisions; add a ticket spec only when those requirements belong in the ticket.
-- Comment when you learn something important or finish a meaningful step.
-- Mark blockers with an explicit state update and dependencies with `ti dep`.
+- When asked to maintain progress notes, comment on important findings or completed steps.
+- For authorized updates, mark blockers with an explicit state change and dependencies with `ti dep`.
 - Resolve tickets only after their acceptance criteria are met and verified.

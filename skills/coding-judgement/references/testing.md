@@ -1,12 +1,66 @@
 # Testing with evidence
 
-Consult when adding or materially changing tests, or resolving uncertainty about how to test behavior or determine expected results.
-Use the surrounding tests for an established pattern; do not start a design or completion audit merely to choose a test.
+Use this guide to review a system and its tests, to add or change tests, or to decide how to
+check a result.
+For [independent property design](../../property-based-testing/references/exploration.md),
+derive the properties from the public interface and caller requirements before reading the
+implementation or tests.
+When writing tests, follow the surrounding tests if the repository has a suitable pattern.
 
+## Review a system and its tests
+
+For code, APIs, prompts, policies, and workflows, look for required behavior with no test and
+tests that enforce a rule the specification leaves open. Before attributing a failure to a patch, check the same trigger on its base revision. Did
+the patch introduce the failure, change its trigger or consequence, or leave it as it was?
+In the finding, say what you reproduced, what you established by reading the code, and what
+remains uncertain. A review can report a missing case without editing tests or accepting a new
+snapshot. Follow the [test isolation rules](#isolate-and-register-tests) when running either version.
 
 ## Choose the test shape
 
-Separate meaningful business logic so it and its likely failure cases can be tested. Prefer running most of the system in memory so generated tests can cover many cases cheaply. If database behavior or subtle invariants belong to the trusted computing base, run the real database in memory when practical instead of mocking it. Separating the code that decides what to do from the code that carries out those decisions often helps.
+Start with the part of the change where a plausible mistake would matter.
+If two interpretations seem reasonable, find an input where they predict different results.
+Check the result against the requirement on both sides of a boundary and at the boundary itself.
+Use distinct values when order or identity matters. A palindrome can't reveal a missed reversal.
+Two identical streams can't reveal a swap.
+
+Use examples for specific regressions and an exhaustive table for small finite choices.
+When the same rule covers a wide range of inputs or histories, use
+[property-based testing](../../property-based-testing/SKILL.md) to generate and check cases.
+If later calls depend on earlier ones, try enumerating short sequences over a few values
+before sampling longer ones.
+
+Look for an existing [fuzz target](../../fuzzing/SKILL.md) when the change affects how inputs
+are interpreted.
+If the new behavior would otherwise go unchecked, extend the target and run it for a limited
+time or number of cases.
+Write new cases and failure artifacts to a disposable directory.
+If the runner can modify the seed corpus, give it a copy.
+Consider coverage-guided fuzzing when small variations can take many different paths through
+the code. Check the result on those paths, including successful ones.
+
+Skip tests that only confirm how the language or framework works.
+To check that an endpoint is reachable, send a request through the application's router.
+If the test registers the route itself, it can pass even when the application omits the route.
+
+Separate meaningful business logic so it and its likely failure cases can be tested.
+Prefer running most of the system in memory so generated tests can cover many cases cheaply.
+If correctness depends on how the database behaves, run the real database in memory when
+practical. A mock can miss the very behavior the test depends on.
+It often helps to separate the code that decides what to do from the code that does it.
+
+Ask what would happen if the operation returned success and did nothing.
+If `request_flush()` only promises to enqueue work, observing the request reach the queue is enough.
+For a test of the flush itself, a queued request proves too little.
+Check the data where the reader expects to find it.
+
+Look for existing fixtures and ways to trigger the failure before adding a test hook.
+If only tests supply an alternate implementation, keep that choice close to the operation
+under test. When the reason for it would be hard to infer, explain which case it lets a test force.
+
+Keep related fixture values consistent unless the inconsistency is the case under test.
+For a truncated record, start with a valid record and remove a byte so the length field still
+describes the original payload. Use obvious placeholders for unrelated details.
 
 ## Execution and case coverage
 
@@ -21,12 +75,20 @@ Separate meaningful business logic so it and its likely failure cases can be tes
   When a test launches a production entrypoint, inspect inherited inputs that select files, sockets, services, or credentials.
   Explicitly replace or remove those inputs unless the test intentionally supplies an owned disposable resource.
   A private HOME does not redirect explicit destinations; preserve inherited inputs the test deliberately needs.
-- Register automated suites with the repository's top-level test command, either by default or through a documented opt-in mode. Verify that the command discovers and executes them; running a suite directly does not prove that the top-level command reaches it. Report missing prerequisites and skips distinctly from passing checks.
+- Register suites you keep with the project's top-level test command, by default or through
+  a documented opt-in mode. Verify that the command discovers and runs them.
+  Report missing prerequisites and skipped tests separately from passing checks.
 
 ### Select and verify case coverage
 
-- Use property tests when generators express the input space better than enumerated examples. When combinations or action sequences exceed a practical hand-written table, use bounded generated tests, deriving expected results from requirements or validating them against the consumer. Record failing inputs for replay and reduce them to small regressions when practical.
-- Verify that executed generated cases contain the declared input classes and selected interactions, including after filtering or deduplication. Do not infer this from generator code alone. Include required cases explicitly when random generation cannot reliably exercise them; this check does not require an exhaustive cross-product.
+- Make a failing case easy to identify and rerun. Named tests or individually reported table
+  entries both work. If the requirement applies to every registered format, iterating over the
+  registry includes new formats automatically. Keep the expected behavior independent of the
+  implementation, and check required registrations separately if an omission would hide a case.
+- Inspect which generated cases reached the checks after filtering or deduplication.
+  Verify that the intended input classes and interactions occurred.
+  Pin required cases that sampling might miss. Record failing inputs for replay and reduce them
+  to small regressions where practical.
 - For reports whose observed set may omit required items, see the [population example](testing-examples.md#coverage-and-required-populations).
 - Use golden tests with thoughtful fixtures at a consumer-meaningful layer; one shared check function should make cases easy to add and review.
 
@@ -45,9 +107,18 @@ Separate meaningful business logic so it and its likely failure cases can be tes
 
 ### Design useful regression tests
 
+You can explore a suspected gap without knowing a failing case in advance.
+Keep temporary experiments isolated. Apply the following checks when deciding which tests
+to add to the maintained suite.
+
 - Tests should give confidence to change the code: catch behavior that differs from what the consumer requires while permitting refactoring. Do not mirror implementation constants in tests.
 - Do not mechanically update tests that assert implementation text, constants, or structure. When such a test breaks, identify the consumer-visible regression it prevents; replace it with a behavioral test, or delete it if no practical test protects that behavior. An existing test is not evidence that it is valuable.
-- Before adding or updating a test, name a realistic regression caused by a likely edit or previously observed failure and a valid change the test must allow. Verify the test fails when the regression is reintroduced. Otherwise, do not add or update it. When expected values depend on mutable configuration or dependency behavior, exercise the valid change within the supported modes, or explain why the governing contract fixes those values. Distinguish reproducing the reported error from demonstrating a related failure; state what the experiment proves.
+- For a new or changed test, name a realistic regression and a valid change the test must allow.
+  Verify that the regression makes the test fail for the expected reason before keeping it.
+  Use the affected revision or introduce a plausible mistake in a disposable copy.
+  Distinguish reproducing a reported failure from showing that the test catches a related mistake.
+  When expected values depend on mutable configuration or dependency behavior, exercise the valid
+  change within the supported modes or explain why the contract fixes those values.
 - When a reported bug escapes passing tests, identify the aspect of the input, action sequence, or assumption about expected behavior that the tests missed or got wrong. Update the corresponding table of cases, generator, or oracle and retain the concrete regression; adding only the failing example does not address the testing gap.
 - When several conditions determine acceptance, selection, or a lifecycle transition, build a small decision table from the requirements. For each independently significant condition, include two feasible cases that differ only in that condition and produce the required difference in observable behavior. Record coupled or infeasible combinations. Add interaction cases justified by the contract or observed failures; independent-condition pairs do not establish interaction coverage. Derive expected results independently of the implementation. The table can live in parameterized test cases; no separate artifact is required. This checks the declared decision model, not instrumented code coverage.
 
@@ -104,6 +175,10 @@ Separate meaningful business logic so it and its likely failure cases can be tes
 
 - At failure boundaries, check what the real provider changes before it throws.
   A mock that throws before mutation cannot establish post-failure state, retry, or restore behavior when the provider mutates first.
+- When a failed write must preserve earlier data, seed each protected destination with a distinct,
+  nonempty value. Trigger the failure and read each value back. Checking only that no new export
+  exists would also pass if the old one were deleted. Compare exact bytes when the format promises
+  byte preservation and logical values when it promises the same contents.
 - Test both failure directions: accepting invalid results and losing required valid results. Include representative non-special-cased inputs where general behavior is required. For bounded algorithms, test forced work separately from branching work; small fixtures must not conceal the required input-population constraint. Preserve validation and publication constraints rather than relaxing them for a passing test.
 - Make example tests read as a meaningful narrative about important edges and costly regressions.
 - State concurrency requirements as states and ordering, independently of the callbacks used to pause the fixture.
@@ -120,7 +195,5 @@ Separate meaningful business logic so it and its likely failure cases can be tes
 
 ## Review and workflow routes
 
-When reviewing a system and its tests, check both directions: required behavior without a test, and tested behavior without a corresponding requirement. Apply this to code, APIs, policies, prompts, workflows, and specifications.
-
-Use [review evidence standards](review-evidence.md) to determine what the checks prove.
-For explicitly authorized autonomous work, [autonomous-work](../autonomous-work/SKILL.md) owns run continuity and acceptance order, not test construction.
+Use [review evidence standards](../../completion-audit/references/review-evidence.md) to determine what the checks prove.
+For explicitly authorized autonomous work, [autonomous-work](../../autonomous-work/SKILL.md) owns run continuity and acceptance order, not test construction.

@@ -44,9 +44,23 @@ Do not add product scope or observable behavior.
    Do not require persistence, deduplication, or compensation without a supported recovery need.
 7. **Cross-boundary contracts.** Identify APIs across which ownership, identity, representation, or lifecycle assumptions must not leak.
    Name independently deployed or persisted contracts and their required compatibility using
-   [Change with evidence](../../references/change-with-evidence.md#compatibility).
+   [Change with evidence](../../coding-judgement/references/change-with-evidence.md#compatibility).
+   Before asking callers to migrate,
+   [check whether the interface needs to change](#changing-the-internal-representation).
 8. **Keep only applicable answers.** Keep the contract short enough to review before coding.
    Include only applicable contracts; reuse settled ones rather than inventing new policies or implementation machinery.
+
+## Changing the internal representation
+
+An analysis tool can replace document-shaped records with compiler facts while preserving existing
+query programs. Try answering those queries from the new facts using the established fields,
+arguments, and result meanings.
+This can preserve the query interface without retaining the old records or the code that read them.
+If it cannot, identify the exact break, who relies on the behavior, and why the new representation
+cannot supply it.
+
+When only private helpers use the interface and they ship with the producer, updating them together
+may be simpler than maintaining an adapter.
 
 ## Output
 

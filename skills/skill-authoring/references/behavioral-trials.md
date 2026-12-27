@@ -32,6 +32,7 @@ For claims about deployment in root sessions, use fresh or correctly reloaded ro
 Do not require root sessions when worker, continuation, or handoff behavior is the subject of the trial.
 Inspect the effective instructions in both conditions, including automatic context injection, before interpreting their outputs.
 A complete read result establishes that the agent received that text, not that the text had system-instruction priority or loaded automatically at startup.
+Instructions first seen when reading `SKILL.md` arrive too late to influence actions batched with that read.
 Check that the baseline has not inherited the revised rule through another instruction source.
 If the deployment path cannot be tested, a bounded explicit-load or worker comparison can still provide useful observations.
 Report that substitution and limit the conclusion; do not describe it as a deployment test.

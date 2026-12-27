@@ -1,6 +1,8 @@
 ---
 name: requirements-definition
-description: Author solution-neutral requirements from established goals and authoritative sources when explicitly asked to draft requirements. Use for requirements definition and traceability; do not use for product discovery, implementation specifications, architecture, or requirements review.
+description: >-
+  Draft or revise solution-neutral requirements when explicitly asked. Trace them to established
+  goals and authoritative sources. Skip requests limited to reviewing requirements.
 ---
 
 # Requirements definition
@@ -50,20 +52,21 @@ Record, separately:
 
 Do not turn examples, preferences, implementation suggestions, or ambiguous language into requirements without authoritative support.
 
-### 2. Build the traceability inventory
+### 2. Trace each requirement to its source
 
 Refer to each source goal, constraint, and non-goal by its existing name, section, or identifier.
 Include enough descriptive wording to identify its subject, with a link or short quotation locating the source.
 Add a source key only when a tool or record needs an exact reference that the source does not already provide.
 
-For each proposed requirement or exclusion, identify the exact sources that justify it: positive requirements trace to an established goal, constraint, or other explicitly authoritative source; exclusions trace to established non-goals.
-A reference points to a source, but the clause's actual wording determines whom a restriction applies to, under what conditions, and during which phase.
-For restrictions on who or what qualifies, reasons for rejection, and required evidence, identify the clauses that justify them. Preserve whom and what they apply to, their conditions, and their phase in definitions and acceptance wording.
-For example, if a source limits rejection to one named phase, do not write a definition that makes the same restriction apply in every phase.
+For each requirement, cite the goal, constraint, or authoritative source that justifies it.
+For each exclusion, cite an established non-goal. Read the clause itself before using it to define
+who qualifies, what evidence they must supply, or why they can be rejected. For example, a rule
+allowing rejection at one named phase cannot justify rejection at every phase. Carry the same
+conditions into the definitions and acceptance criteria.
 
-A material unsupported choice belongs in a review-decisions section clearly marked as not defining requirements when it would change a requirement's meaning or acceptance; mark it `NEEDS_PRODUCT_DECISION` rather than deciding it in the requirement.
-Optional, non-blocking agent suggestions are different: label them separately in the response or a section that does not define requirements,
-and never turn either suggestions or unresolved decisions into invented requirements.
+If an unresolved choice changes what would satisfy a requirement, put it in a separate section
+for review and mark it `NEEDS_PRODUCT_DECISION`. Keep optional suggestions in the response or a
+clearly marked suggestions section so readers can tell what they are required to implement.
 
 ### 3. Draft observable, solution-neutral requirements
 

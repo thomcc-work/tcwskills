@@ -1,11 +1,14 @@
 ---
 name: spec-review
-description: Review what a supplied specification promises, against its own statements and governing requirements. Audit internal consistency, traceability, unsupported restrictions, and completeness appropriate to its declared stage. For an unqualified request to review a specification, start with its contract; do not automatically add separate design or editorial reviews. Not for choosing an architecture, comparing implementation with a specification, auditing completion of an owned change, or reviewing only the explanation and reading experience.
+description: >-
+  Review a specification against its own statements and governing requirements. Check consistency,
+  traceability, unsupported restrictions, and completeness for its stage. Use
+  audit-spec-against-impl to compare it with code.
 ---
 
 # Specification review
 
-Use [evidence standards](../references/review-evidence.md) to support findings and state what each check establishes.
+Use [evidence standards](../completion-audit/references/review-evidence.md) to support findings and state what each check establishes.
 
 Audit the specification's contract: its declared requirements, supported cases, ownership, interfaces, failure behavior, and verification obligations.
 For an unqualified specification-review request, start with this contract audit.
@@ -74,6 +77,8 @@ not leave incompatible observable behaviors for implementers to choose between.
 Look for missing inputs, results, failure behavior, lifecycle ownership, and
 acceptance evidence where they affect the design's claims. Do not demand a full
 API catalog or implementation plan from a high-level sketch.
+For a formal contract,
+[test whether it implies what a caller needs](../formal-verification/SKILL.md#test-the-specification).
 
 For a concrete question about a declared lifecycle, effect, or failure guarantee, consult the corresponding
 [design-risk check](../architecture-design/references/design-risks.md#applicability).
@@ -92,6 +97,20 @@ Check whether separately named operations or options make distinct promises or r
 A documented alias or shorthand need not be a competing operation.
 Flag contradictory ownership or precedence rules, not multiple names alone.
 Preserve intentional language bindings, aliases, and scoped overrides with documented precedence.
+
+## Check what a fresh reader understands
+
+After repeated clarification, a specification can seem clear to its authors because they remember
+what was said. If that could hide a consequential ambiguity, give a fresh reader the specification
+and its referenced sources without the author's chat. Ask for a prediction before asking for
+criticism. For example, after an interrupted refresh, will readers see the old data, the partial
+update, or an error?
+
+Compare the answer with the governing decision and find the passage that would lead a reader to
+each outcome. A plausible different reading points to ambiguous wording. If the reader missed an
+explicit rule, report that distinction. Agreement tells you what the text communicates. Check the
+decision itself against the requirements. If working alone, trace the case directly and state which
+interpretations the text supports.
 
 ## Findings
 

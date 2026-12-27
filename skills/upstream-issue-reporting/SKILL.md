@@ -1,15 +1,31 @@
 ---
-name: issue-reporting
-description: Draft or revise upstream bug reports, support questions, and design discussions for maintainers. Use when asked to write an upstream issue or discussion, fill an issue template, or prepare a maintainer follow-up about a concrete workflow, limitation, or workaround. Not for internal design documents or implementing fixes. Does not authorize submission or software upgrades.
+name: upstream-issue-reporting
+description: >-
+  Draft or revise upstream bug reports, support questions, feature requests, and design
+  discussions for maintainers. Includes issue templates and follow-ups. Drafting does not
+  authorize submission or software upgrades.
 ---
 
-# Issue reporting
+# Upstream issue reporting
 
 Write for a maintainer who does not know the conversation or investigation.
 Use the project and problem already established; ask which repository only when it cannot be identified.
 Choose the right channel—bug report, support question, feature request, or design discussion—and describe the workflow, limitation, and workaround rather than forcing every request into a bug report.
 
 ## 1. Decide whether to report
+
+### Check what can leave the organization
+
+Check the audience and visibility of the destination before searching or drafting.
+Keep proprietary code, internal project and customer names, private URLs, paths, and logs out
+of external queries, drafts, and attachments. This also applies to private vendor trackers.
+Search with public API names, documented behavior, and errors from public releases.
+For example, search for the public driver and error code instead of pasting a production trace.
+
+Build a standalone example from public interfaces and synthetic data.
+If a private change matters, describe its observable effect only when that is safe to disclose.
+If the issue can't be explained safely, keep the evidence internal and tell the user what
+prevents an external report. Permission to file an issue does not clear its contents for release.
 
 ### Check permission to draft
 
@@ -24,7 +40,8 @@ Follow applicable project and user disclosure requirements.
 
 ### Check for existing reports
 
-Search open and closed issues and pull requests for the visible failure, relevant component, and distinctive errors or function names.
+Search open and closed issues and pull requests for the visible failure and public component,
+error, or function names.
 Read plausible matches and relevant comments; compare their reproduction and affected versions with the current evidence.
 For a match, read its resolution and maintainer comments before proposing follow-up.
 Recommend a follow-up only when new evidence could change the diagnosis, resolution, or requested action.
@@ -78,7 +95,7 @@ Distinguish goals and reported experience from verification.
 Describe agent-run checks with their commands, reproducers, and captured results; never say the user ran them.
 Do not present proposed steps as completed checks or invent commands, logs, environment details, or successful tests.
 A source defect does not prove a runtime reproduction.
-Include relevant local patches, forks, nonstandard configuration, and prior attempts with their results.
+Explain relevant deviations from public releases and results of prior attempts within the disclosure limits above.
 Include a comparable case that succeeds when it helps isolate the failure, such as one picker order failing while the reverse order works.
 In the report, include facts that help the maintainer reproduce, diagnose, or fix the failure; omit investigation narration and redundant checks when that comparison already establishes the relevant difference.
 
@@ -89,9 +106,26 @@ If that test needs another build, prefer an isolated standalone directory to rep
 Follow `dependency-review` for a requested build or update; do not silently expand drafting into installation.
 
 Inspect source when making a source-based claim.
-For GitHub, resolve the full commit hash and use a permalink with precise line anchors—never a branch name or abbreviated hash.
+For GitHub, link to the public source at the full commit hash with precise line anchors.
 For other hosts, use an equivalent stable, revision-specific link when available.
 Omit source links when the report makes no source-based claim.
+
+### Reduce a confirmed reproducer
+
+Start with the smallest operation likely to show the reported failure. If confirming it takes the
+whole application, try removing one layer of setup at a time. Rerun the smaller case and check for
+the original symptom. A shorter example that fails for a different reason would send the maintainer
+after the wrong bug.
+
+Sometimes a small example shows a broken rule while only the full application shows its consequence.
+For instance, a helper test may show that replacing a session drops its registration. If a separate
+application run confirms that this is why the client stops receiving updates, lead with the helper
+case and summarize the application result. Keep the larger reproduction when maintainers need it
+to see or verify the defect.
+
+Once the smaller case works, adjust the commands and prerequisites throughout the report. Remove
+credentials, services, configuration, and caveats that only the discarded setup needed. If the
+case cannot be rerun, say which steps were verified and keep the original evidence.
 
 ## 3. Write for the maintainer's decision
 
@@ -141,25 +175,27 @@ Put the installation steps or how to run the program in the reproduction.
 Give a concrete command and the point where failure appears; use numbered steps when several actions or the template requires them.
 Include relevant inputs, configuration, cursor position, or keystrokes.
 Mark proposed steps unverified when needed, and distinguish runnable reproducers from illustrative code with omitted setup or placeholders.
-If inaccessible infrastructure prevents reproduction, state that limit and provide available evidence.
-Include a failing input or artifact when useful, even if not minimized; state any minimization limit.
-Use screenshots for visual failures.
+If inaccessible infrastructure prevents reproduction, state that limit and supply only shareable evidence.
+Use synthetic failing inputs or clean screenshots when useful. State what you could reproduce with them.
 
 Keep decisive evidence visible, and put most reproduction setup, source, and supporting output inside `<details>` unless needed to understand the failure.
 Collapse supporting output unless it explains the visible failure.
 Do not repeat the visible excerpt inside collapsed output.
-Preserve observed output verbatim in a fenced block; say if it is an excerpt or from an older version, and never present old output as a new test.
+Quote shareable output in a fenced block. Label excerpts, redactions, and older results.
+Never present old output as a new test.
 Put each bare GitHub permalink on its own line immediately after the claim it supports.
 
 Unless the template requires otherwise, put exact versions, where the software was installed from, runtime dependencies, and source analysis in a `<details>` block at the end.
 Repeat a version elsewhere only to distinguish results across versions.
-Include full development commit hashes and how the tested program was run; do not repeat hashes in prose when source permalinks identify them.
+Identify public development builds by full commit hash and say how the tested program was run.
+Omit private revision IDs. Do not repeat hashes in prose when source permalinks identify them.
 Say “using commit ...” rather than narrating source comparisons.
-For standalone builds, include build and resource paths and any environment variables needed to load them, so the reproduction does not silently use installed catalogs.
+For standalone builds, give example paths and environment settings that load the intended build and resources.
 
 Use the AI disclosure wording and placement required by the project or user.
 This skill does not impose a default disclosure banner.
-Preserve required template headings, order, fields, disclosure text, and quoted output verbatim.
+Preserve required template headings, order, fields, and disclosure text.
+If a required field would disclose internal information, flag that conflict to the user outside the draft.
 Leave disclosure of later human edits to the user.
 
 ## 4. Validate and deliver
@@ -169,24 +205,25 @@ Verify code links identify the inspected revision and lines, reproduction comman
 Check template attestations individually; do not mark research, clean-environment, or latest-version checks complete without evidence.
 
 If the report has attachments, inspect the actual files and archive members.
-Compare paths, hostnames, environment values, and private content with the report's privacy choices and redactions.
+Check paths, hostnames, environment values, credentials, metadata, and private content.
 A redacted body does not sanitize attachments.
 Preserve raw evidence; use labeled copies for redacted attachments and inspect the final archive again.
-State remaining identifying metadata or body/attachment mismatches outside the report, even when no credentials appear.
+Omit unsafe attachments and flag any unresolved disclosure concerns outside the report.
 
 Review each authored sentence for passive voice and hidden actors.
 Use the known actor or state the behavior directly; do not invent an actor to satisfy this check.
 
-Save the issue body as Markdown at the user's requested path, or use a descriptive filename in the working directory.
-Keep it current when revising.
-Return a copy-ready title and a link to the file.
+Return a copy-ready title and Markdown body in the response.
+When the user asks for a file, save the draft at the agreed path and link to it.
 Keep process commentary, remaining checks, and the issue-creation URL outside the report body.
 For each material check that remains, give the exact check to run and say which sentence or field to replace for each possible result.
 Keep unverified claims out of the report; do not turn agent limitations into first-person claims or claim checks neither the user nor an agent performed.
 Incorporate the user's results when supplied.
 If no material checks remain, say so briefly.
 After the first draft, provide the upstream issue-creation URL outside the report body.
-Drafting does not authorize submission; submit only when explicitly requested and the project's policy permits agent submission.
+Submit only if explicitly requested, the destination and scope are clear, the material is safe
+to release, and project policy permits submission. Verify the repository and audience first.
+An approved report does not authorize follow-up comments or cross-posting.
 
 After writing or revising a report, use the [shared editorial pass](../holistic-writing/references/editorial-pass.md) to review the complete report.
 Make clear which response from the maintainer would help, and distinguish existing capabilities from proposed changes.

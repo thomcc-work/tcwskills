@@ -1,6 +1,9 @@
 ---
 name: pain-axis
-description: Analyze code history to learn from failures, repair sequences, and successful designs. Use before redesigning a legacy or failure-prone subsystem to identify recurring architectural pain and candidate invariants, or for open-ended research into historical defects, regressions, reverts, and preserved guarantees across codebases. Not for ordinary line provenance, current-change review, design selection, or agent-compliance research.
+description: >-
+  Study code history for recurring failures, repairs, and successful designs. Use before
+  redesigning a legacy or failure-prone subsystem, or to research historical regressions, reverts,
+  and preserved guarantees.
 ---
 
 # Pain axis
@@ -21,6 +24,8 @@ For pre-redesign analysis, define the target subsystem or design question before
 For open-ended research, start with a concrete case in the authorized repositories; let the case help identify the question.
 Choose cases for the behavior they expose, not just because they are recent, familiar, or easy to find by commit title.
 Follow relevant upstream history and discussions when access and scope permit.
+Search external sources with public names and behavior. Keep internal patches, identifiers,
+and incident details in approved work systems.
 
 Produce evidence and research conclusions, not a design recommendation or implementation.
 Inspection does not authorize edits, experiments, publication, or skill changes.

@@ -1,14 +1,22 @@
 ---
 name: architecture-design
-description: "Design, critique, or choose a bounded software architecture: subsystem ownership, dependency direction, data/effect and lifecycle contracts, API shape, maintainability gain, and churn. Use for architecture documents, extraction candidates, unresolved architecture choices, or whether a split/refactor is worth doing. Use also when authoring or revising a design/specification requires choosing an approach or introducing or changing guarantees, supported cases, or failure behavior, even when the request is framed as updating documentation. Trace the existing path first; optional references support genuine alternatives and independent deliberation. Reuse settled contracts. Not for broad project discovery, implementation planning, recording already-settled decisions, prose-only edits, routine local edits with settled boundaries, or current-change review."
+description: >-
+  Choose or critique software architecture, including subsystem ownership, dependency direction,
+  APIs, resource lifetimes, and whether to refactor. Use for proposed designs and specs that
+  change guarantees, supported cases, or failure behavior.
 ---
 
 # Architecture Design
 
+If you still need to choose a subsystem to improve, use [opportunity-scan](../opportunity-scan/SKILL.md).
+During that scan, look across the project for improvements before consulting the backlog or
+focusing on recent changes.
+
 Design or critique one selected subsystem and decide whether the benefit justifies changing its code and callers.
-Produce a falsifiable recommendation, not a diagram justified by file size.
-Trace one real caller → handler → effect path before proposing a replacement; for greenfield work, trace the closest existing primitive or integration caller.
-Recommend the smallest sufficient change; when evidence is missing, propose a check whose result could change the decision rather than a larger architecture.
+Follow one call through the handler to its observable effect. For a new subsystem, start with the
+closest existing operation or the caller that will use it. Recommend the smallest sufficient change.
+Show what evidence would make you reconsider it. File size alone tells you little about whether a
+split would help.
 
 For critique, evaluate the supplied candidate using the relevant caller trace, principles, and boundary or risk checks.
 Report supported findings, their consequences, and the smallest useful corrections.
@@ -22,12 +30,11 @@ Discover and follow the target repository's guidance for architecture, ownership
 
 ## Routing
 
-- No selected subsystem: use `opportunity-scan`
 - Recurring historical pain may matter: use `pain-axis`
 - Tracing the existing path leaves a genuine architectural choice: consult [alternatives](references/alternatives.md).
 - That choice requires independent elaboration and critique: use [deliberation](references/deliberation.md), not a default multi-agent process.
 - Selected design needs a requested repository plan: use `implementation-plan`; carry the existing boundary contract forward.
-- It is unclear why a mechanism is needed or what it must allow to vary: consult [complexity justification](../references/complexity-justification.md).
+- It is unclear why a mechanism is needed or what it must allow to vary: consult [complexity justification](references/complexity-justification.md).
 - Current patch: use the repository's current-change review process
 
 Read only the reference or skill needed for the concrete unresolved question.
@@ -43,15 +50,18 @@ For a greenfield tool, do not require a current implementation or extraction his
 ### Outcome and authority
 
 Establish the target subsystem, current problem, constraints, non-goals, required compatibility, and requested artifact: analysis, design document, issues, or some combination.
-Stop and use opportunity-scan if no subsystem is selected.
 
 Check whether the design fulfills the practical purpose of the user's request, not just its literal wording or the terms of an earlier proposal.
 What should the user or caller be able to know, decide, or do because of it?
 Ground your interpretation of intent in the request; distinguish it from explicit requirements, and do not silently override those requirements.
 
+Before choosing a protocol, data format, or subsystem boundary that assigns work to a person,
+[walk through that work](../ux-design/SKILL.md#work-through-the-task) with the inputs and
+controls they'll have.
+
 Before selecting state, tracking, acknowledgment, or coordination mechanisms, state the minimum observable outcome.
 For each added mechanism, name the user requirement or pre-existing constraint that the direct solution cannot meet without it.
-Apply [decision authority](../references/change-with-evidence.md#decision-authority)
+Apply [decision authority](../coding-judgement/references/change-with-evidence.md#decision-authority)
 when classifying proposed guarantees.
 First compare the smallest solution built from existing operations; show the decisive requirement and trade-off in the recommendation, not a separate checklist.
 Compare a simpler approach against the practical purpose before preserving obligations inferred by the proposal.
@@ -121,14 +131,23 @@ Start with one complete caller-to-result interaction using existing commands, id
 For an existing subsystem, trace the affected specification, implementation, callers, and tests that exercise this interaction.
 Identify the result the caller needs, then inspect how far that interaction already gets before treating a missing proposed interface as a missing capability.
 
-Compare that route with the governing outcome, including required maintenance or lifecycle changes, before investigating proposal-specific machinery.
+When extending an existing system, find a representative caller that stands to benefit from the feature.
+Walk through the changes it would make to adopt the proposal.
+What becomes simpler? What new obligations does it acquire?
+
+If the proposal excludes a motivating use case or requires an awkward workaround, reconsider the
+design and proposed scope.
+Establish whether the exclusion is intentional before accepting it or expanding the feature to accommodate it.
+
+[Compare the whole operation](../coding-judgement/references/change-with-evidence.md#trace-a-proposed-change-through-actual-use)
+with what the user can do today, including any maintenance the proposal adds.
 Check the ownership, authorization, compatibility, storage, and supported-interface constraints needed to establish whether the direct route suffices.
 If it does, use step 2 to state the complete recommendation and stop; do not investigate resources or boundaries for an addition that is no longer needed.
 Use the further inspection below only where it can resolve a remaining choice or establish a candidate's sufficiency.
 
 #### Inventory existing runtime resources
 
-Before proposing a new runtime resource or lifecycle owner, apply the shared [runtime-resource reuse check](../references/change-with-evidence.md#justify-new-mechanisms) to inventory existing owners and justify any new resource.
+Before proposing a new runtime resource or lifecycle owner, apply the shared [runtime-resource reuse check](../coding-judgement/references/change-with-evidence.md#justify-new-mechanisms) to inventory existing owners and justify any new resource.
 
 #### Trace the existing implementation
 
@@ -145,11 +164,25 @@ Check actual producer and consumer deployment lifetimes rather than assuming a s
 Distinguish choosing a resource from checking whether it may be used and observing state that can change.
 Reuse a selection only for its established lifetime; do not remove fresh checks merely because they share the discovery path.
 Check which values must remain dynamic within that lifetime, including caller identity, credentials, and resource contents.
+
+If a validator should use one version of a word list for an entire run, load it once at startup.
+Give each row fresh validation state and discard the list when the run ends.
+The next run picks up edits without a cache to invalidate.
+A live editor that promises to notice edits during use still needs a way to refresh the list.
+
 For cache designs involving ordered discovery, see the [unsuccessful-lookup example](references/caching-examples.md).
 For proposed reuse, invalidation, or equality changes, read [Reuse and invalidation](references/design-risks.md#reuse-and-invalidation).
 
 Search by exact proposed title and boundary before recording work; do not duplicate a finding merely because publication is pending.
 Use history as evidence when useful, but do not equate churn with pain. Check whether the proposed arrangement existed before and why it changed; a prior separation may encode a correctness constraint.
+
+#### Trace an independent extension
+
+For a framework that must support independent extensions, follow one real or proposed extension
+from registration through the operations it uses to the result its caller receives.
+Check [which parts an extension can replace](references/extensions.md) and which guarantees each
+consumer needs before deciding where the code belongs.
+Source inspection may be enough to settle the question.
 
 ### 2. Challenge the hardest part and decide whether design is needed
 
@@ -187,7 +220,7 @@ Reject boundaries supported only by line count, aesthetics, symmetrical names, o
 Prefer deleting obsolete, lossy, or misleading APIs over extracting new owners around them; a facade that drops diagnostics, provenance, lifecycle state, or other operation results is not a harmless convenience.
 Before detailed design, run the cheapest check that could show the proposed separation will not work: trace a dependency, check classpath loading, compare behavior on a shared fixture, list side effects, or test a focused caller interaction.
 For proposed reusable machinery, plugin hooks, or configurable behavior, establish the current consumer or hard constraint first.
-Consult [complexity justification](../references/complexity-justification.md) only if it remains unclear why the mechanism is needed or what it must allow to vary.
+Consult [complexity justification](references/complexity-justification.md) only if it remains unclear why the mechanism is needed or what it must allow to vary.
 
 ### 4. Define the target boundary
 
@@ -225,6 +258,9 @@ For a greenfield tool, stop once the architecture satisfies established requirem
 
 When a durable document is requested, follow the repository's convention.
 Include only applicable scope, evidence, selected and rejected boundaries, ownership, data/dependency flow, compatibility, tests, risks, acceptance evidence, and open questions.
+Apply the [editorial pass](../holistic-writing/references/editorial-pass.md) to a new or substantially
+revised design document, even a short proposal.
+State a requirement once, then use the acceptance criteria to show how to verify it.
 Compile the document when its format requires it.
 Architecture assessment alone does not require a new document, implementation tasks, or a commit plan.
 
@@ -246,7 +282,10 @@ Revise the recommendation rather than defending the original diagram.
 
 ## Issue Handoff
 
-Open issues only when requested. Follow the repository's tracker guidance, search for duplicates, and separate independent extractions.
+If the user asks for issues, return drafts in the response by default.
+Only file issues when the user explicitly requests it and the tracker and project are clear.
+Check for duplicates. One design can span several repositories without needing a ticket in each.
+Separate independent extractions in the plan.
 A ready issue names the current coupling, selected owner, dependency direction, preserved behavior, compatibility treatment, tests, mechanical boundary checks, exclusions, and stopping point. Keep conditional work out of an implementation-ready state until its named prerequisite exists.
 
 ## Output

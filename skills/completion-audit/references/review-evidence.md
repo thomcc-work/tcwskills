@@ -8,16 +8,32 @@ Consulting them does not start an audit.
 Establish the artifact, governing requirements, and inspected scope before assessing it.
 Separate observed defects, assumptions, unresolved questions, and optional improvements.
 For each finding, identify its location, evidence, consequence, and smallest useful correction.
-Give findings [descriptive names](../holistic-writing/references/editorial-pass.md#use-descriptive-names)
+Give findings [descriptive names](../../holistic-writing/references/editorial-pass.md#use-descriptive-names)
 and use those names when referring back to them.
 Report exclusions, deferrals, and unavailable validation; silence does not establish completeness.
 Loading this reference grants no permission to repair artifacts or write issues.
 Apply task-specific permissions and stopping conditions from the applicable skill.
 
+## What a spot check tells you about a review
+
+Before relying on a review for items you won't inspect yourself, choose a case that could expose
+a missing check. For a review of what learners see, compare a finding with the rendered lesson.
+A passing spot check supports that case. Use the underlying review evidence to establish coverage
+of the rest.
+
+- A finding cites the wrong heading but accurately describes a visible error.
+  Correct the location. The bad pointer alone gives little reason to doubt the other judgments.
+- A finding says a mnemonic misleads learners, but the mnemonic is inside an HTML comment.
+  The same reading of the source could have credited an explanation that learners never see.
+
+When the method fails, identify which other judgments depended on it, including items marked
+correct or left unflagged. Recheck those items with suitable evidence or leave them unverified.
+Keep independent evidence, such as a separate dictionary lookup.
+
 ## What checks establish
 
-[Testing](testing.md) owns test construction.
-[Autonomous-work](../autonomous-work/SKILL.md) applies these standards to implementation milestone readiness during explicitly authorized autonomous work.
+When a review attributes a failure to the change, [check the same trigger on its base revision](../../coding-judgement/references/testing.md#review-a-system-and-its-tests).
+[Autonomous-work](../../autonomous-work/SKILL.md) applies these standards to implementation milestone readiness during explicitly authorized autonomous work.
 
 A worker report, total test count, correct helper, or atomic commit is not evidence that the components work together. Distinguish:
 

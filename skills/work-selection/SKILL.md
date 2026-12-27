@@ -1,6 +1,9 @@
 ---
 name: work-selection
-description: Reassess the next action before adding another substantive prerequisite, workaround, or diagnostic round—even when earlier steps succeeded—or when a supposedly settled approach gains dependencies, results challenge its assumptions, or slow feedback lets supporting activity displace the requested outcome. Compare faster, smaller approaches without weakening requirements. Expected runtime can still be an unacceptable feedback loop. Not for obvious mechanical repairs or straightforward execution of a settled change.
+description: >-
+  Reassess the next step before adding a substantive prerequisite, workaround, or diagnostic
+  round. Use when dependencies grow, results or follow-up questions challenge an approach, or
+  slow feedback lets supporting work displace the goal.
 ---
 
 # Work selection
@@ -8,6 +11,7 @@ description: Reassess the next action before adding another substantive prerequi
 Reassess the next action within the user's authorized task.
 Use [autonomous-work](../autonomous-work/SKILL.md) to determine permission to work unattended, which acceptance conditions come first, when to continue, and when to stop.
 Use [opportunity-scan](../opportunity-scan/SKILL.md) only for project-wide discovery when no task is selected.
+During that scan, look for improvements across the project before consulting issues, TODOs, or the roadmap.
 
 ## Compare with the existing path
 
@@ -15,8 +19,10 @@ Start with the requested outcome, the nearest existing route to it, and the prop
 Inspect an existing example of the requested activity and trace that route from the current state through its intended consumer.
 Compare continuing that route with the supporting action before elaborating a new mechanism or diagnostic, even when earlier steps were useful.
 If no example is available, report the evidence gap rather than inventing an example or a failure.
+When you need to challenge your own recommendation, pick a [question](references/questions.md)
+whose answer could change what you do next.
 
-Apply [decision authority](../references/change-with-evidence.md#decision-authority).
+Apply [decision authority](../coding-judgement/references/change-with-evidence.md#decision-authority).
 Cite the source of consequential constraints before comparing actions.
 Repair obvious mechanical failures directly.
 Unrelated bugs and hypothetical failures do not establish prerequisites.

@@ -1,11 +1,12 @@
 # Behavioral checks
 
 Evaluate the skill through realistic tasks and the work it produces.
+Before preparing or running a trial, follow the
+[trial procedure](../../skill-authoring/references/behavioral-trials.md).
+Keep generated artifacts in an isolated workspace.
 When an independent agent is available and permitted, give it the request, the skill, and the necessary raw material,
 without prescribing the interpretation or desired insight.
 Otherwise work through the cases directly and report a textual review, not independent behavioral evidence.
-Follow [behavioral trials](../../skill-authoring/references/behavioral-trials.md) when running an evaluation.
-Keep generated artifacts in an isolated workspace.
 Use these cases to assess judgment; they are not a required response structure.
 
 ## An open request with evidence to explore

@@ -10,9 +10,16 @@ Restructuring existing pages or navigation belongs to `reorganize-docs`.
 When changing behavior, update affected documentation, including code comments, in the same change.
 For user-facing changes, check authoritative documentation, introductory pages, examples, command references,
 and installation or migration instructions for stale behavior before declaring the work complete.
+If a change alters the main data flow, a component boundary, or where developers should start debugging,
+check the existing `ARCHITECTURE.md` or equivalent guide for stale explanations.
 Do not duplicate guidance for reminder, reinforcement, or visibility.
-Add a link from another starting page only when someone has failed to find the
-guidance from there, and do not repeat the guidance there.
+Add a link from another starting page to fix a problem readers have had finding the guidance
+or to preserve a route they already use when the guidance moves.
+
+When replacing a workflow, find the pages that teach it and decide where to explain the replacement.
+For example, if a new generator replaces an old one, put the build, input selection, and recovery
+steps in the generator guide. Replace the old recipe in the project build guide with a link.
+Keep any prerequisites or warnings readers need before following the link.
 
 1. Name the reader and the decision, action, or understanding the content serves.
    Omit content with no such purpose; do not document a detail merely because it
@@ -30,6 +37,8 @@ guidance from there, and do not repeat the guidance there.
 4. Link to the page that defines the guidance from relevant starting pages rather than copying its content.
    Keep safety constraints needed at the point of action; do not make a reader
    follow a link to discover that a command costs money or can destroy data.
+   Put a TODO where the fix belongs. If a link is accurate but the target is incomplete,
+   put the TODO in the target. Put it beside the link only when the link or its description needs work.
 
 For example, document compaction replay cost and failure recovery in operator
 instructions. Keep a saved checkpoint offset's encoding beside the code that
@@ -39,10 +48,10 @@ or operate the system.
 
 For a small addition to an established section, validate the changed text and links.
 A new heading alone does not require a review of the complete document.
-Use [holistic-writing](../holistic-writing/SKILL.md) for writing complete documents,
+Use [holistic-writing](../SKILL.md) for writing complete documents,
 substantial revision, or editorial review, including documentation usability or
 correctness reviews and prose outside documentation.
-Its [documentation reference](../holistic-writing/references/documentation.md)
+Its [documentation reference](documentation.md)
 covers documentation-specific reader tasks, forms, prerequisites, and workflow checks.
 Use `readme-writing` independently for an introductory README; no sequence of writing
 skills is required.

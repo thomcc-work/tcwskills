@@ -6,7 +6,7 @@ It is owned by `spec-review`; consulting it does not start a full specification-
 For requirements and implementation specs, first establish what the governing sources permit.
 Only then assess what the specification's eligibility rules accept or reject.
 When tracing a draft constraint to approval, apply
-[decision authority](../../references/change-with-evidence.md#decision-authority).
+[decision authority](../../coding-judgement/references/change-with-evidence.md#decision-authority).
 
 1. **Establish authority and permitted cases.** First read the user's request, governing sources, and established product decisions, including an approved brief when one exists.
    Write down a few cases that are otherwise valid and permitted, noting which groups they belong to by origin or scope.

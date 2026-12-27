@@ -1,12 +1,15 @@
 ---
 name: implementation-plan
-description: Work out or review how to implement a given ticket in the current repository. Use when explicitly asked to plan a ticket's implementation or review its implementation plan. Identify the existing code path, required changes, verification, and material unresolved choices. A concrete requested change can supply the task when no ticket exists; do not require ticket creation. Not for decomposing a broad goal, selecting product scope or architecture, ordinary ticket refinement, executing agreed work, or adding a mandatory planning stage to an already-actionable ticket.
+description: >-
+  When explicitly asked, plan how to implement one ticket or concrete change in the repository,
+  or review that plan. Identify the code path, changes, checks, and open decisions.
 ---
 
 # Implementation Plan
 
 Work out how to implement one ticket using the current repository's code and test facilities.
-Consume the ticket's outcome, acceptance conditions, and settled design; supply only the missing execution detail.
+Start with the ticket's goal, acceptance conditions, and settled design. Fill in the implementation
+details the ticket leaves open.
 A concrete requested change can serve as the task when no ticket exists; do not create a ticket just to use this procedure.
 Use this procedure when planning or plan review is requested; ordinary investigation during implementation does not require it.
 An already-actionable ticket needs no separate planning stage.
@@ -24,30 +27,30 @@ Simplicity concerns the proposed work, not just the length of the document, and 
    Continue independent planning within the settled scope.
 2. **Start with a complete working path.** Sketch how the caller reaches the required result using existing facilities and the selected design.
    Carry forward known error, lifecycle, and compatibility requirements, not just the successful request.
-   Name uncertainties that could change this candidate; do not fill them with speculative components or interfaces.
-   This candidate is the basis for inspection and revision, not an extra document or approval stage.
+   Identify what could change the proposed approach, then inspect those points before adding components
+   or interfaces. You can work through the approach without writing a separate document for approval.
 3. **Inspect to resolve those uncertainties.**
 
-   **Trace the candidate.**
+   **Trace the proposed implementation.**
    Follow its entry points, data flow, side effects, deployed consumers, and affected bypass paths.
    Inspect relevant tests, docs, and dependencies to establish which existing facilities suffice.
 
    **Resolve unknowns that could change the plan.**
-   Each further investigation must resolve an unknown that could change the candidate or its verification; stop when the evidence settles it.
+   Each further investigation must resolve an unknown that could change the plan or its tests. Stop when the evidence settles it.
    Separate observations from assumptions.
 
    **Establish what must stay compatible and what each interface guarantees.**
    Before treating preservation as required, cite its source and trace whether affected consumers change and deploy together.
-   Apply [Compatibility](../references/change-with-evidence.md#compatibility); mark unknown preservation requirements as unresolved rather than conservative defaults.
+   Apply [Compatibility](../coding-judgement/references/change-with-evidence.md#compatibility); mark unknown preservation requirements as unresolved rather than conservative defaults.
    Reference existing ownership, effects, representations, lifecycle, and compatibility contracts.
    Fill only gaps that could change the plan using the applicable [boundary-contract questions](../architecture-design/references/boundary-contracts.md).
 
    **Trace affected transitions.**
    Check relevant setup, error, cancellation, cleanup, concurrency, shutdown, and consumer-specific transitions without reopening unchanged lifecycle categories.
-4. **Revise the candidate as evidence changes.** First try to accommodate each finding through the current path and its existing owners.
-   Before adding a control, component, interface, test fixture, or phase, identify a required case the smaller candidate cannot handle.
+4. **Revise the plan as evidence changes.** First try to accommodate each finding through the current path and its existing owners.
+   Before adding a control, component, interface, test fixture, or phase, identify a required case the simpler approach cannot handle.
    A useful purpose does not establish that a separate mechanism is necessary.
-   If another complete approach is smaller, replace the candidate rather than retaining its machinery and adding workarounds.
+   If another complete approach is smaller, use it before adding workarounds to the original plan.
    When controls always vary together for current consumers, represent them as one concept; preserve independent choices that a current caller actually needs.
    Require a concrete second consumer or governing constraint before adding reusable infrastructure or supporting additional scopes.
    A current caller's need to choose a value can justify a narrowly scoped option without a second consumer.
@@ -57,26 +60,28 @@ Simplicity concerns the proposed work, not just the length of the document, and 
 5. **Choose verification for that path.** Identify the behavior the consumer must observe or the realistic regression each check must detect.
    Separate the required evidence from the machinery that produces it; compare existing test facilities before proposing a new maintained runner or fixture.
    A required check against the real system does not by itself justify new test infrastructure; compare ways to set it up using the same reasoning as for the implementation.
-   For a small finite behavior space, use an exhaustive table or transition matrix with focused regression cases.
-   Require generated properties or action sequences only for identified invariants or combinations those cases cannot adequately cover.
+   Use an exhaustive table or transition matrix for small finite choices.
+   For a rule over many inputs or interacting operations, prefer a
+   [property test](../property-based-testing/SKILL.md). State what varies and how to check the result.
+   If there's a relevant [fuzz target](../fuzzing/SKILL.md), check whether it exercises the changed behavior.
+   Distinguish a bounded experiment from tests the project will keep.
    Use integration, pseudo-terminal, migration, or real-service tests when the observable boundary requires them, not merely because those tools exist.
 6. **Order the required edits.** Identify the affected files or subsystems and the useful intermediate results.
    Include commit boundaries only when requested or when they materially help implementation or review.
    For proposed commits, give an imperative subject and verification that passes at that point; use `commit-quality` for commit boundaries and messages.
    Land tests with their behavior; keep preparatory refactors independently justified and behavior-preserving.
-   Commit boundaries organize the candidate; they do not justify extra architecture, fixtures, or deliverables to make a commit look self-contained.
-7. **Record only the missing implementation detail.** Keep it in the existing ticket when updates are authorized.
-   Remote ticket updates require explicit user direction; a planning request alone does not authorize them.
-   If ticket updates are not authorized, return the proposed detail in the response or requested local artifact.
-   A read-only or proposal-only request requires reporting the proposed detail without changing the ticket.
-   Do not maintain a parallel plan; create a separate artifact only when requested or needed by a concrete reader, and link it from the ticket when authorized.
+   Group related changes in commits. Add fixtures or components only when the work itself needs them.
+7. **Record only the missing implementation detail.** Return the plan in the response or the requested document.
+   Only update a ticket when the user explicitly requests that change and the tracker and ticket are clear.
+   Updating one work item does not authorize filing its subtasks or changing related items.
+   Keep one authoritative plan.
    State each rule once, beside the interface guarantee or work it constrains.
    Group related failures under their governing invariant; keep reproductions and expected outcomes in one acceptance section.
    Let steps identify the work and reference its checks rather than restating the rules.
    Retain reasons that could change an implementation decision; omit investigation chronology, speculative extensions, and unsupported safeguards.
-8. **Check completeness against the repository.** Confirm that the current candidate still covers the governing requirements and required verification.
+8. **Check completeness against the repository.** Confirm that the revised plan still covers the governing requirements and required verification.
    Within affected paths, check bypass paths, global state, unbounded resources, cancellation ownership, error precedence, compatibility, docs, generated files, dependencies, and platform behavior.
-   Check that every addition is still needed for a required case the smaller candidate cannot handle, and that the plan's detail does not exceed what the evidence supports.
+   Check that every addition is still needed for a required case the simpler approach cannot handle, and that the plan's detail does not exceed what the evidence supports.
 
 ## Output
 
@@ -92,9 +97,7 @@ Default to a compact plan containing:
 
 Put storage, lifecycle, and compatibility details beside the contract or step they constrain.
 Add separate sections only when they make the implementation easier to follow; the above is not a mandatory heading template.
-Keep implementation detail in the ticket when one exists and updates are authorized.
-Otherwise return a concise proposal in the requested format and location, following repository conventions.
-For a task without a ticket, do not create tracker work or a separate maintained artifact unless authorized.
+Return a concise proposal in the requested format and location, following repository conventions.
 Separate docs from behavior only when repository practice or generated output warrants it.
 
 ## Constraints

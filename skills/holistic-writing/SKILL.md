@@ -1,6 +1,9 @@
 ---
 name: holistic-writing
-description: Write, substantially revise, or review prose that must make sense on its own when no more specific skill covers the task. Covers what the complete text explains and how it reads, including whether documentation is usable and correct. For writing or review covered by another skill, start there and follow its link to the editorial pass rather than starting a second workflow here. This skill covers selecting and developing explanations, causal relationships, diction, rhythm, voice, and factual accuracy. A review limited to checking contracts, conformance, or completion does not trigger it. The task and any specialized skill establish what may change; editorial work does not expand that permission. Not for choosing documentation locations or reorganizing documentation, selecting designs, human-owned product briefs, or polishing short passages.
+description: >-
+  Write, substantially revise, or review standalone prose for clarity, accuracy, and how the whole
+  text reads. Includes documentation usability. Start with a dedicated skill when one applies. Use
+  tighten-prose for local edits.
 ---
 
 # Holistic writing
@@ -16,18 +19,23 @@ For review-only work, report findings, evidence, consequences, and the smallest 
 If the user has not said what to write, establish the intended reader, purpose, and form before drafting.
 Ask when missing context would materially change the result rather than inventing the audience or assuming permission that was not granted.
 
+For external readers, use public examples and approved sources.
+Keep internal project names, private links, proprietary code, and customer data out of external
+drafts and research queries. Flag any essential detail that cannot be shared.
+
 When another skill covers the requested writing or review, start there rather than running this workflow separately.
 Those skills link directly to the [shared editorial pass](references/editorial-pass.md) and say when to use it.
 An editorial-only request can start here when the skill for that type of text does not cover that review.
 Reuse established decisions rather than restarting their workflows.
 For documentation-specific reader tasks, forms, prerequisites, commands, links, and workflow checks, use [Documentation](references/documentation.md).
-Follow [Documentation conventions and placement](../references/documentation-placement.md)
+Follow [Documentation conventions and placement](references/documentation-placement.md)
 for documentation, prose source, and agent instructions, even when the destination is already known.
 A small addition or new heading does not require a review of the complete text.
 
 Use these other skills only for the tasks they cover, not as compulsory stages of this pass:
 
-- `readme-writing` owns introductory README writing and review, not every file named README.
+- `readme-writing` covers introductory READMEs.
+- [Architecture writing](../architecture-writing/SKILL.md) traces the current implementation for a developer's guide.
 - `reorganize-docs` owns existing documentation trees, page splits, renames, consolidation, and navigation.
 - `requirements-definition` owns requirements authoring from established goals and authoritative sources.
 - [Spec review](../spec-review/SKILL.md) checks whether specification requirements agree, can be traced to their sources, introduce unsupported restrictions, and include what is needed at the current stage.

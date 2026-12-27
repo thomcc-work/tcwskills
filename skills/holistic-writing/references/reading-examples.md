@@ -11,7 +11,7 @@ The discussion and sentence-order examples use human feedback on particular word
 The help-page and reference-lookup passages and sample reviews are constructed and ungraded.
 The ticket example compares recorded local drafts and a corrected excerpt; it has no separate human grade.
 “Editorial reading” and the contrasting interpretations below are analysis, not additional human rationales or grades for imagined rewrites.
-The final five revision exercises are invented and ungraded.
+The smaller revision exercises use invented examples and have no ratings.
 
 ## A product catalogue can be readable without making its product matter
 
@@ -381,6 +381,43 @@ Neither smoother sentences nor a new default retention policy would be an adequa
 ## Smaller revision exercises
 
 These invented contrasts isolate useful choices; they do not account for everything the real readings above achieve.
+
+### Follow the unchanged output
+
+Consider this explanation of a build system skipping a compilation:
+
+> Now suppose you change the generator itself, but its output happens to stay identical.
+> Perhaps you improved an error message that this input never triggers.
+> The generator has to run before the build system can discover that its output is unchanged.
+> The compiler's input hasn't changed, so it has no new work to do.
+> By comparing the regenerated output with the old one, the build system can skip compilation.
+> This is called early cutoff.
+
+The reader has to connect the generator's output, the compiler's input, and the previous build's file.
+Follow the generated source through those steps:
+
+> Now suppose you improve an error message in the generator.
+> The message never appears with this input, so running the generator produces the same source code as before.
+> The build system can compare that source with the old version.
+> If they match, the compiler's input hasn't changed, so compilation can be skipped.
+> This is called early cutoff.
+
+"That source" picks up what the previous sentence introduced. "If they match" gives the consequence of
+the comparison as soon as the reader has both files in mind. For more on this use of familiar and new
+information, see Gopen and Swan's [The Science of Scientific Writing](https://www.gatsby.ucl.ac.uk/~pel/misc/gopen_swan.pdf).
+
+### Paraphrase the takeaway
+
+> Tracking dependencies and checking cached results take time too.
+> For an expensive compilation, even considerable bookkeeping can be cheaper than running the compiler again.
+> For a calculation as small as adding two cells, the bookkeeping can cost more than the work it saves.
+> Choosing what to cache means deciding which work is worth avoiding.
+
+Paraphrase the last sentence literally and it says "cache the work worth caching." The comparison between
+compiling and adding two cells already gives the reader a criterion. Try ending with that comparison.
+A summary can help readers gather a longer argument. Here, dropping the last line lets the concrete
+example do its work. Stephanie Zinn describes the paraphrase test in
+[Habits of AI writing, and what to do about them](https://a16zfrontier.com/posts/article/ai-writing-hallmarks-for-founders/).
 
 ### Reach the distinction without an abstract detour
 
