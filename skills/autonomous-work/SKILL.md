@@ -11,6 +11,7 @@ description: >-
 Before starting, confirm either an explicit request for an autonomous run or an active, user-authorized tracked goal.
 An active goal authorizes work only within its objective.
 An ordinary request for a fix, answer, draft, plan, or review does not authorize an autonomous run.
+A request to track a task in TicGit does not start an autonomous run either.
 Reassess activation when the task changes; having this skill in context does not activate it for the next task.
 Respect paused, blocked, and budget-limited states and the current system's resume requirements.
 An inactive goal is saved state, not permission to continue.
@@ -61,8 +62,6 @@ For an authorized autonomous goal with multiple independently verifiable outcome
 use the current system's existing planning facilities to organize the remaining work.
 Use [goal-to-issue-graph](../goal-to-issue-graph/SKILL.md) only when the user requests an issue graph.
 Return it in the response by default. Continue with the existing plan if no tracker is available.
-Autonomy grants no permission to create, update, or close tickets.
-Use TicGit only when the user selects it. Change only the tracker and items the user specifies.
 Check existing plans or graphs against current instructions and permissions, work products, and evidence before using them; do not blindly follow a stale task list.
 Cover root acceptance, remaining outcomes, genuine dependencies, and integration checks appropriate to the permitted activity.
 
@@ -73,7 +72,13 @@ A single bounded task may use its existing acceptance criteria without a graph.
 ### Planning rules
 
 Keep the working plan in existing goal, plan, or session state.
-Propose changes to linked tickets in the response unless the user asked you to make those changes.
+Autonomy alone grants no permission to change tickets. Propose updates in the response by default.
+Use TicGit only when the user selects it. Even `ti list` can create a store, so
+[verify the selected store](../ticgit/SKILL.md#find-the-existing-store) before running `ti`.
+If the user also asked to track this task there, keep its tickets current across repositories
+through verification. Preserve that store and scope on resume.
+For a one-time request, make only the specified change.
+Respect read-only requests. Sync and remote tracker changes require separate instructions.
 
 Initial investigation may precede decomposition.
 Keep downstream work provisional where discovery or an unresolved choice can change it; do not require an exhaustive audit before the first consumer path.

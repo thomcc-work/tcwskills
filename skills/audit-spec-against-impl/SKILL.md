@@ -38,6 +38,8 @@ If its authority or scope is unclear, ask before treating it as a requirement.
 Start with files, sections, symbols, tests, commands, or revisions named by the request.
 For a named revision, inspect its changes first.
 If it changes the specification, use those changed requirements to audit the current tree.
+For TicGit, [verify the user-selected store](../ticgit/SKILL.md#find-the-existing-store)
+before running `ti`. Even `ti list` can create a store.
 Only when the request gives no narrower scope, audit the current specification using [Whole-spec
 audit](references/whole-spec-audit.md).
 Use the current specification and available issue history to distinguish new findings from
@@ -45,7 +47,7 @@ known gaps.
 
 An audit alone authorizes neither specification edits nor tracker changes.
 When asked to reconcile the specification, edit it within the requested scope.
-Filing findings requires an explicit request identifying the destination and scope.
+Filing new tickets requires an explicit request identifying the destination and scope.
 Do not implement fixes as part of this skill.
 
 ## Audit
@@ -98,9 +100,11 @@ undocumented intentional behavior.
 Run its required validation.
 Do not file an issue merely to track an authorized specification edit.
 
-Only file the findings the user asks to record. Verify the tracker and project first.
+For a read-only audit, return findings without changing tickets.
+Verify the tracker and project before making changes.
+If the user asked to track this task in TicGit, use its ticket to record gaps that affect the task.
+File separate issues only when requested.
 For external trackers, keep internal details out of searches, reports, and attachments.
-Use [TicGit](../ticgit/SKILL.md) only when the user selects it and an existing local store.
 If the destination is unclear or unavailable, return the findings and explain what remains unfiled.
 Do not initialize a store, substitute a remote tracker, or maintain a parallel list in the repository.
 Search related open and recently closed issues first: a new specification may supersede a closed

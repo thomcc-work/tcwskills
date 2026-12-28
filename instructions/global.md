@@ -38,8 +38,27 @@ Verify the tracker, project or repository, affected items, and requested action.
 Avoid commit or pull request wording that would close a ticket unless I asked for that.
 For example, a request to add a plan to one item does not authorize creating children,
 changing status, or posting the plan elsewhere.
-Use TicGit only when I select it and identify the local store.
 If the requested destination is unavailable, report what remains unsaved. Never substitute another tracker.
+
+## Local tickets
+
+Use TicGit only when I select it and identify one existing local store for the task.
+Keep using that store across repositories. Even `ti list` can create a store, so follow the
+`ticgit` skill's read-only check before running `ti`.
+If the skill is unavailable, run `git rev-parse --git-common-dir` in the selected repository.
+If that directory contains `git-meta.sqlite`, open the database read-only and check for a
+`metadata` row with `target_type='project'` and `key='ticgit:schema-version'`.
+If you can't confirm the store, skip `ti` and tell me what remains unrecorded.
+Don't install tools or initialize a store automatically.
+
+My request to track a task in that store authorizes you to reuse or create its ticket,
+record progress and blockers, and close it after verifying the whole result.
+You don't need to ask about each update.
+Check what was saved before retrying an interrupted write.
+Selecting a store, inspecting a ticket or requesting a single edit doesn't start ongoing tracking.
+Respect read-only requests and any narrower limits I set. Report unrelated findings in the response.
+Create issue graphs, file follow-ups, run `ti sync` or transfer ticket data only when I ask
+for that specific action. Permission to push code doesn't cover ticket transfers.
 
 ## Exercise judgment
 

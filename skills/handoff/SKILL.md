@@ -33,6 +33,8 @@ Treat arguments to the skill as the recipient's task unless the user assigns a s
 - **The current task.** Explain where work stopped, what changed, which checks ran and what
   they established, and what remains to do.
   Preserve decisions and their reasons, including why an obvious alternative failed or was rejected.
+  If the user asked for ongoing TicGit tracking, include the selected store, known ticket IDs
+  and titles, and any limits on updates. Use what you already know without querying the tracker.
   Name any blocker and the next useful step.
 
 Keep the user's requirements and limits distinct from your suggestions.

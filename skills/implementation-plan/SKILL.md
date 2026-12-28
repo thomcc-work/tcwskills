@@ -18,6 +18,9 @@ Simplicity concerns the proposed work, not just the length of the document, and 
 
 ## Procedure
 
+If the user selects TicGit, [verify the selected store](../ticgit/SKILL.md#find-the-existing-store)
+before running `ti`. Even `ti list` can create a store.
+
 1. **Establish the ticket's outcome and constraints.** Read its current acceptance conditions, linked design, existing implementation detail, and repository guidance.
    Reuse settled decisions, contracts, and non-goals; do not reconstruct the wider goal's decomposition.
    Identify required observable results and known preservation requirements before choosing implementation machinery.
@@ -72,7 +75,8 @@ Simplicity concerns the proposed work, not just the length of the document, and 
    Land tests with their behavior; keep preparatory refactors independently justified and behavior-preserving.
    Group related changes in commits. Add fixtures or components only when the work itself needs them.
 7. **Record only the missing implementation detail.** Return the plan in the response or the requested document.
-   Only update a ticket when the user explicitly requests that change and the tracker and ticket are clear.
+   Save the plan to a ticket only when the user asks and the tracker and ticket are clear.
+   Tracking the task in TicGit does not by itself authorize replacing its description with the plan.
    Updating one work item does not authorize filing its subtasks or changing related items.
    Keep one authoritative plan.
    State each rule once, beside the interface guarantee or work it constrains.

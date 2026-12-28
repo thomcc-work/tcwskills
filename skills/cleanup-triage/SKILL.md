@@ -23,7 +23,9 @@ Do not assume a particular tracker or repository layout.
   Triage alone does not authorize cleanup edits or tracker changes.
 - Use available search, inventory, and repository-maintenance tools.
   Avoid full test runs unless a cleanup needs validation.
-- Check related work when available. Use [TicGit](../ticgit/SKILL.md) only when the user selects it.
+- Check related work when available. For TicGit,
+  [verify the user-selected store](../ticgit/SKILL.md#find-the-existing-store)
+  before running `ti`. Even `ti list` can create a store.
   Keep internal project details out of searches and drafts for external trackers.
 
 ## 2. Inspect by cleanup category
@@ -63,8 +65,11 @@ Avoid:
 - broad tickets overlapping extraction epics;
 - expanding the list after findings become weak.
 
-Only change tickets when the user explicitly requests it.
-Verify the intended tracker, project, and scope. Reuse matching issues within that scope.
+For read-only triage, return findings without changing tickets.
+Verify the intended tracker, project and scope before making changes.
+If the user asked to track this task in TicGit, use its ticket to record cleanup needed to finish the task.
+File separate cleanup tickets only when the user asks.
+Reuse matching issues within that scope.
 If the selected store is unavailable, report what remains unfiled.
 Do not initialize a store, switch to a remote tracker, or maintain a separate backlog automatically.
 Read back each requested change and report verified IDs with titles.

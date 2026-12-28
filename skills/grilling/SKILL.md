@@ -53,4 +53,5 @@ For example, cancelling a job and preventing its pending retries can be two acce
 conditions for the same task.
 Confirming the interview answers does not authorize filing anything.
 Only change tickets when the user specifies the tracker and the changes to make.
-Use TicGit only if explicitly selected. Never switch to a remote tracker as a fallback.
+For TicGit, [verify the user-selected store](../ticgit/SKILL.md#find-the-existing-store)
+before running `ti`. Even `ti list` can create a store. Never switch trackers as a fallback.

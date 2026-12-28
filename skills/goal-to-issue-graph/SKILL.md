@@ -16,7 +16,10 @@ Draft the graph in the response. Each ticket below is a proposed unit of work.
 One existing work item can cover the entire graph.
 Invoking this skill or approving a design grants no permission to write tickets or start implementation.
 Only change a tracker when the user specifies the destination and scope of the changes.
-Use TicGit only if explicitly selected. Never substitute a remote tracker for an unavailable local one.
+Ongoing tracking of a task does not authorize filing its graph.
+For TicGit, [verify the user-selected store](../ticgit/SKILL.md#find-the-existing-store)
+before running `ti`. Even `ti list` can create a store.
+Never substitute a remote tracker for an unavailable local one.
 
 The purpose of an issue graph is to enable sustained, substantive work without repeated human feedback.
 Ask consequential questions requiring human judgment up front; investigate discoverable facts instead of asking the human to supply them.
@@ -333,8 +336,10 @@ For example, adding a plan to one Azure DevOps work item does not authorize crea
 items or filing the same tasks on GitHub.
 If the destination or scope is unclear, return the draft and ask only about the missing decision.
 
-For [TicGit](../ticgit/SKILL.md), use one existing local store selected by the user.
+For TicGit, use one existing local store selected by the user across all affected repositories.
 If none was selected, ask which one to use, even for a single repository.
+A request to file the graph there permits creating the first ticket in a verified empty store.
+Filing a graph does not start ongoing tracking or authorize implementation.
 If the tool or store is unavailable, return the proposed graph and explain what couldn't be saved.
 Do not install tools, initialize a store, or switch trackers automatically.
 Imports, sync, and publication each require their own explicit authorization.

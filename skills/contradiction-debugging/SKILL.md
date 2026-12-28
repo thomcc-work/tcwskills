@@ -140,7 +140,10 @@ Do not replace it with another confident story merely because that story also fi
 
 If the original request, state, or timing is irrecoverable, stop trying to prove its contents from later success.
 Report useful findings and the smallest capture needed on recurrence in the response.
-Change a ticket only when the user specifies the tracker, target, and update.
-Use [TicGit](../ticgit/SKILL.md) only if selected by the user. Never substitute a remote tracker.
+Investigation alone grants no permission to change tickets. Respect read-only requests.
+For TicGit, [verify the user-selected store](../ticgit/SKILL.md#find-the-existing-store)
+before running `ti`. Even `ti list` can create a store. Never substitute a remote tracker.
+If the user asked to track this task in TicGit, record relevant findings on its ticket.
+Otherwise, make only the tracker changes the user specifies.
 Remove temporary instrumentation and verify cleanup; do not leave a future capture armed without authorization.
 Distinguish textual reasoning, observed behavior, and untested hypotheses in the handoff.

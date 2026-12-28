@@ -2,143 +2,182 @@
 name: ticgit
 disable-model-invocation: true
 description: >-
-  Inspect or manage local tickets with TicGit (`ti`) only when the user explicitly selects it.
-  Use one selected store across repositories. Sync and remote changes require separate instructions.
+  Inspect or edit tickets in a local TicGit store the user selects. When asked to track a
+  task there, keep its tickets current across repositories through verification.
 ---
 
-# TicGit Agent Guide
+# Track work locally with TicGit
 
-Use `ti` only when the user selects TicGit for this task.
-Its presence in a checkout does not select it.
-Inspecting tickets, drafting a graph, or selecting a store gives no permission to write.
-Limit changes to the tickets and actions the user requested, including comments and state changes.
-Keep all operations local unless the user separately requests a transfer.
-Use plain `ti list` for compact tables, `--markdown` for detailed inspection, and `--json` for programmatic queries.
-Use explicit ticket and writeup IDs; do not rely on current-ticket defaults.
+Use TicGit only when the user selects it and identifies one existing local store.
+Use that store for the whole task, even when the code spans several repositories.
+If the user requests TicGit without specifying a store, ask which one to use.
+Don't infer a choice from the current directory, an installed tool or existing tickets.
 
-Use one existing local store even when the task spans repositories.
-If the user hasn't selected one, ask which to use. Don't infer it from the current working directory.
-Verify which repository owns the store, including from linked worktrees.
-Check that the installed `ti` supports the commands needed for the task.
-If `ti` or the store is unavailable, report the limitation and continue other authorized work using
-the current system's existing planning facilities. Do not fall back to a remote tracker.
-Do not install TicGit or initialize a store automatically.
+- **Inspection.** Selecting a store or asking about its tickets gives no permission to edit them.
+- **Specific edits.** Make only the requested changes.
+  Filing a ticket or adding a comment does not start ongoing tracking.
+- **Ongoing tracking.** When the user asks to track this task in the selected store, keep its
+  tickets current through verification without asking about each update.
+  Respect narrower limits, including a request to update only a particular ticket.
+  Tracking grants no permission to implement the task or start tracking another one.
 
-## Basic Workflow
+Respect read-only requests. Leave tickets unchanged for questions, standalone reviews, proposals
+and handoffs unless the user also requests ticket updates.
 
-### Inspect a ticket
+**Keep tickets local.** Skip sync entirely unless the user explicitly requests it.
+`ti sync` pulls and pushes ticket metadata through Git. It does not update GitHub Issues
+or Azure DevOps work items. Permission to push code does not authorize `ti sync`.
+`ti agent`, `ti --help` and ticket output suggest commands for other workflows.
+Skip their checkout, claim and sync steps during routine work, even when collaborating.
 
-Inspect the assigned ticket.
-Use listing to locate tickets when needed:
+## Find the existing store
+
+If the user hasn't selected a store, ask which one to use before running `ti`.
+Verify the repository that owns it and run the check and ticket commands from that checkout.
+Even `ti list` can create an empty store.
+Other tools can use the same database, so check for the TicGit schema and ticket titles first.
 
 ```sh
-ti list
-ti show <id> --markdown
+common=$(git rev-parse --git-common-dir) &&
+    test -f "$common/git-meta.sqlite" &&
+    sqlite3 -readonly "$common/git-meta.sqlite" \
+        "SELECT CASE WHEN EXISTS (
+             SELECT 1 FROM metadata
+             WHERE target_type='project' AND key GLOB 'ticgit:tickets:*:title'
+         ) THEN 'tickets' ELSE 'empty' END
+         FROM metadata WHERE target_type='project' AND key='ticgit:schema-version';"
 ```
 
-### Choose work when authorized
+- `tickets` means the store contains tickets. Closed tickets count even if the open list is empty.
+- `empty` means the store exists but has no tickets. A request to track the task or file a ticket
+  in this store permits creating the first ticket.
+- If the file is absent or the query succeeds with no output, there is no TicGit store.
+  Don't create one automatically, even for a requested issue graph.
 
-Use `next` only when authorized to choose work, with filters appropriate to that scope.
-For example:
+If `sqlite3` is unavailable, use another read-only SQLite reader.
+Even a read-only connection can need permission to create SQLite's `-wal` and `-shm` files.
+If the check fails, treat the store as unconfirmed. Don't try `ti` to find out.
+
+Linked worktrees share the common directory. If you're unsure whether your `ti` build supports
+that layout, run ticket commands from the main checkout to avoid creating a second store.
+
+If you can't verify or use the store, say what remains unrecorded or unchecked
+and continue other requested work using the current plan. Don't automatically install TicGit,
+initialize a store or change Git configuration. Never fall back to a remote tracker.
+
+## Keep the task's tickets current
+
+Use these steps only for ongoing tracking.
+For example, suppose an import fix spans a parser and a client in separate repositories.
+If the user says "track the fix in the parser's TicGit store", keep the ticket there
+when you switch to working on the client.
+
+1. **Find the work.** On starting or resuming, use `ti list --open --subissues` and read the
+   relevant tickets with `ti show <id> --json`. Check the requirements, comments, dependencies
+   and current code before acting. A stale ticket does not override the user's request.
+2. **Reuse or create a ticket.** Use the ticket the user named.
+   If it's missing or doesn't match, clarify the target instead of substituting another.
+   If none was specified, search open and closed work and reuse a matching open ticket.
+   If a closed ticket looks relevant, check whether the task is already complete before filing.
+   Create a ticket if the work remains untracked.
+   Use one ticket for the outcome, affected repositories and how to verify the combined result
+   unless the work already spans several tickets or the user asks to split it.
+   Use [goal-to-issue-graph](../goal-to-issue-graph/SKILL.md) only on request.
+   Tracking a task or drafting a graph does not authorize filing the graph.
+3. **Record progress.** Mark the ticket in progress when work starts.
+   Comment when a decision, finding or verified step changes what someone should do next.
+   If blocked, record what's missing, mark the ticket blocked and link any existing prerequisite.
+   Update the state when work resumes.
+4. **Record findings that affect the outcome.** Add relevant evidence to the task's ticket.
+   Report separate problems in the response unless the user asks to file them.
+5. **Close with evidence.** Record the result and the check that established it, including the
+   relevant revision when available. Resolve only when all acceptance criteria hold. Leave the
+   ticket open if a check is still pending. If the parser tests pass but the client still
+   needs an integration test, record both facts. Check a parent's outcome separately and
+   close it only if it belongs to the tracked task.
+
+When resuming, delegating or handing off this task, preserve the selected store, ticket IDs,
+descriptive titles and the limits of the tracking request.
+Agree who will update each ticket when delegating.
+
+## Common commands
+
+Pass an ID or unique prefix on every operation that targets an existing ticket or writeup.
+Avoid interactive commands and current-ticket defaults. Check `ti help COMMAND` for the installed
+version's flags.
+Read back each change to verify the intended ticket or writeup, content and state.
+A failed or interrupted write may have succeeded. Inspect the result before deciding whether to retry.
+
+### Find and inspect tickets
 
 ```sh
-ti next --assigned <email> --tag <tag> --markdown
-```
-
-Treat the result as a recommendation, not a persistent selection or reservation.
-Inspect its assignment and blockers before starting; `next` can return blocked tickets and excludes child tickets.
-It does not supersede an assigned task or coordinate ownership between agents.
-Pass the ticket ID on every later operation, including work delegated to subagents.
-Include the selected store's location with ticket IDs in handoffs and delegated work,
-especially when implementation spans other repositories.
-
-### Claim only when assignment is intended
-
-Claim a ticket only when assigning it to the configured author and setting its status to open and state to assigned are both intended.
-Claiming can reopen a closed ticket or replace an in-progress or blocked state; do not use it merely to announce that work starts.
-
-```sh
-ti claim -t <id>
-```
-
-Assignment and explicit ticket IDs do not reserve work for an agent.
-Filter assignments explicitly with `ti list --assigned <email>`.
-
-## Inspect An Issue Graph
-
-Inspect tracker state, dependencies, and acceptance records:
-
-```sh
-ti list --state in-progress --subissues
+ti list --open --subissues
+ti list --all --subissues --search 'import'
 ti list --all --subissues --json
+ti show <id> --json
 ti show <id> --filter .comments
 ```
 
-Include `--subissues` when listing the whole graph; the default list omits child tickets.
-Use JSON to join tickets with their dependency IDs and identify unfinished prerequisites.
-A ticket whose dependencies are closed is not necessarily authorized or ready to start; inspect its required inputs and the workflow it must follow.
-`next` can recommend an in-progress ticket, so it is not an unclaimed-work queue.
+Plain `ti list` can truncate results and hides child tickets.
+Use `--open` or `--all` to avoid truncation and `--subissues` to include children, even with
+`--json` or `--markdown`. JSON includes full IDs, parent links and dependencies.
+`ti list` saves the last filters in local session state. If the user prohibits all writes,
+avoid it even in an existing store.
 
-### Establish whether the outcome is accepted
+Only choose work when authorized. To filter by assignment, use
+`ti list --open --assigned <email> --subissues`.
+Check blockers and ownership yourself. `ti next` skips children and saves the selected ticket
+as current, even with `--json`.
+Avoid it and `ti checkout`. A selection or assignment doesn't reserve work for an agent.
+An in-progress ticket can be idle. Before reporting a result as accepted, check the supporting
+evidence and link to it. A `resolved` state alone doesn't establish that the result works.
 
-Distinguish whether dependencies are closed, what state the tracker records, whether work is running, and whether its results meet the acceptance criteria.
-An in-progress state does not prove an agent is currently executing the task, and a closed dependency may be resolved, rejected, or a duplicate.
-Read the authoritative acceptance record before reporting that the required outcome is met; `resolved` alone is not acceptance evidence.
-For an overview, link to that record in its chosen home, such as ticket comments, a specification, or a linked artifact.
+### Create and edit tickets
 
-## Create And Edit Tickets
-
-For new or substantially rewritten ticket titles and descriptions, use [holistic-writing](../holistic-writing/SKILL.md) before submitting them.
-Tracker mechanics do not replace editorial review.
-State changes, tags, and routine progress comments do not require that pass.
-
-Create a ticket from a UTF-8 file whose first line is the title and remaining lines are the description:
-
-```sh
-ti new -F ticket.md --tags bug,parser --markdown
-```
-
-Edit the title and description with the same file format:
+Use [holistic-writing](../holistic-writing/SKILL.md) for new or substantially rewritten titles
+and descriptions. Routine progress comments and field changes need no editorial pass.
+Use a temporary UTF-8 file with the title on the first line and the description below it.
+Pass its path to `-F`. Support for reading stdin with `-F -` varies by version.
+`edit` replaces both fields. Include the existing description when changing only the title.
 
 ```sh
+ti new -F ticket.md --id-only
+ti new -F child.md --subissue <parent-id> --id-only
 ti edit <id> -F ticket.md
 ```
 
-Supply files or explicit text instead of requesting an interactive editor.
-`-F -` names a literal file called `-`; it does not read stdin.
+Use the ID returned by `new`. Create child tickets only if the user asked for them.
+Add a dependency only when one result requires another.
 
-## Progress Notes
-
-Add comments with an explicit target and body:
+### Record progress and dependencies
 
 ```sh
-ti comment -t <id> -- "found the failing case"
-ti comment -t <id> -- "implemented fix; running the tests"
+ti state in-progress -t <id>
+ti comment -t <id> -- "Truncated input leaves the original intact. Full disk still untested."
+ti depends <blocker-id> -t <id>
+ti state blocked -t <id>
 ```
 
-## State And Triage
+Remove an incorrect dependency with `ti depends <blocker-id> -t <id> --remove`.
+Check that each prerequisite delivered what the dependent ticket needs.
+A closed ticket might be a duplicate or a rejected proposal.
 
-Tickets have a broad status and a specific state:
+### Change state or assignment
 
 ```text
 open: new, assigned, in-progress, blocked, review
 closed: resolved, wontfix, duplicate, invalid
 ```
 
-Useful updates:
+Use `ti state review -t <id>` when ready for review. Once verified, `ti close <id>` resolves the
+ticket and records the configured author as `closed_by`.
 
-```sh
-ti state blocked -t <id>
-ti state review -t <id>
-ti close <id>
-```
+Use `ti claim -t <id>` only when asked to assign a ticket to the configured author and set
+its state to `assigned`. It can reopen a closed ticket or overwrite an in-progress or blocked state.
 
-`ti close` resolves the ticket and records the configured author as `closed_by`.
+### Planning fields
 
-## Planning Fields
-
-Set priority, tags, estimates, or milestones only when the task or project workflow calls for them.
-These are independent operations, not required setup steps:
+Set priority, tags, estimates or milestones only within the requested scope.
 
 ```sh
 ti priority -t <id> 2
@@ -147,87 +186,43 @@ ti points -t <id> 3
 ti milestone -t <id> v1.0
 ```
 
-Read existing requirements before implementing and clarify missing decisions when needed.
-Use the ticket's `spec` field when it is the chosen home for those requirements or implementation notes.
-Do not create a spec for every change or duplicate a maintained repository specification:
+Use the ticket's `spec` field when it is the chosen home for requirements or implementation notes.
+Link to a maintained specification instead of duplicating it.
 
 ```sh
 ti spec -t <id> -F spec.md
 ti show <id> --filter .spec
 ```
 
-## Dependencies
-
-Track ordering constraints explicitly:
-
-```sh
-ti dep <blocker-id> -t <id>
-ti dep <blocker-id> -t <id> --remove
-```
-
-`ti next` skips tickets whose dependencies are not closed; it does not require those dependencies to be closed as resolved.
-
-## Writeups
+### Writeups
 
 Use a writeup when the user requests a versioned draft in TicGit.
 An ordinary draft belongs in the response. A request for a draft does not authorize promoting it.
 When asked to file actionable work, create a ticket directly.
 
-Create and inspect a draft:
-
 ```sh
 ti writeup new --title "Parser cleanup" -F writeup-body.md
 ti writeup list
 ti writeup show <writeup-id>
-```
-
-For `writeup new`, the file contains only the body; supply the title separately.
-To revise the draft:
-
-```sh
 ti writeup edit <writeup-id> -F revised-writeup.md
 ```
 
-For `writeup edit -F`, the first line is the updated title and remaining lines supply a new body version when present.
-Alternatively, `--body` supplies a complete new body version without changing the title.
-Neither form appends observations to the previous body; default `show` and promotion use the latest version.
+For `writeup new`, the file contains only the body. For `writeup edit -F`, the first line is the
+updated title and the rest supplies a new body version when present. Use `--body` to replace
+just the body. Both `show` and promotion use the latest version by default.
 Use `ti writeup show <writeup-id> --all` to inspect earlier versions.
 
-Linking to an existing ticket and promotion into a new ticket are different choices, not required sequential steps.
-To link a draft to existing work:
+Use `ti writeup link <writeup-id> <ticket-id>` to link a draft to existing work.
+Use `ti writeup promote <writeup-id>` to create a new ticket and close the writeup.
+Use the returned ticket ID for subsequent work.
 
-```sh
-ti writeup link <writeup-id> <ticket-id>
-```
+## Administration and transfers
 
-To create a new ticket from the draft:
-
-```sh
-ti writeup promote <writeup-id>
-```
-
-Promotion creates a ticket and closes the writeup; use the returned ticket ID for later work.
-
-## Boundaries And Failures
-
-Store initialization, user-map administration, and tool/schema upgrades require explicit user direction.
-Do not use `checkout`, interactive UI/editor, or self-update commands.
-
-Local ticket work does not authorize imports, metadata transfer, or remote issue creation, updates, or closure.
-Those operations require explicit user direction and verification of the source or destination and the selected scope.
-Before remote issue changes, verify the tracker, project or repository, affected items, and requested changes.
-Do not infer the project's issue tracker from the local store's Git remote.
-`ti sync` pulls and pushes TicGit metadata through Git. It does not synchronize GitHub Issues
-or Azure DevOps work items. Permission to push code does not authorize `ti sync`.
-Reading remote issues as context does not authorize importing or publishing them.
-
-A failed or disconnected mutation may already have changed metadata.
-Inspect the affected ticket or writeup before deciding whether to retry; never retry automatically.
-
-## Agent Practices
-
-- Use explicit ticket/writeup IDs or unique prefixes.
-- Read existing requirements and clarify missing decisions; add a ticket spec only when those requirements belong in the ticket.
-- When asked to maintain progress notes, comment on important findings or completed steps.
-- For authorized updates, mark blockers with an explicit state change and dependencies with `ti dep`.
-- Resolve tickets only after their acceptance criteria are met and verified.
+Get explicit user direction for initialization, user-map administration and tool or schema upgrades.
+Do not run self-update commands.
+Imports, metadata transfers and remote issue changes each require an explicit request.
+Verify the intended source, destination, audience and scope first.
+For remote changes, check the tracker, project or repository, affected items and requested actions.
+A Git remote alone doesn't identify the issue tracker.
+Keep proprietary details out of external searches, drafts and transfers.
+Reading remote issues as context grants no permission to import or publish them.
