@@ -61,6 +61,13 @@ Flag obligations supported only by hypothetical needs or by the draft's own asse
 Distinguish an approved implementation choice from an unsupported product requirement.
 A mechanism appearing in the specification does not establish that upstream requirements demand it.
 
+If a failure motivates a guarantee, check whether its preconditions can arise under the stated
+assumptions or through the proposed design itself.
+When several provisions serve one costly guarantee, assess them together.
+For an optional guarantee, identify what would change without it, which failures remain
+possible even with it, and whether the benefit justifies the combined cost.
+For a required guarantee, challenge the means of satisfying it while preserving the outcome.
+
 ## Duplication
 
 Give normative behavior one canonical owner and use direct references elsewhere.

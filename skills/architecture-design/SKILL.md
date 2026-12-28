@@ -55,6 +55,9 @@ Check whether the design fulfills the practical purpose of the user's request, n
 What should the user or caller be able to know, decide, or do because of it?
 Ground your interpretation of intent in the request; distinguish it from explicit requirements, and do not silently override those requirements.
 
+When the user asks how an approach would work, answer even if you recommend a simpler one.
+The question leaves the decision to adopt that approach open.
+
 Before choosing a protocol, data format, or subsystem boundary that assigns work to a person,
 [walk through that work](../ux-design/SKILL.md#work-through-the-task) with the inputs and
 controls they'll have.
@@ -112,15 +115,43 @@ When existing interfaces are insufficient, compare a narrow native extension wit
 Include maintenance, packaging, and upstream review or release delays in that comparison.
 
 Prefer simplicity over exhaustiveness.
-Tools should be reliable, but complexity itself can cause reliability issues.
 Favor designs that "passively" do the right thing rather than needing ongoing interventions.
 Before adding coordination, retries, monitoring, or lifecycle state, test whether changing ownership or batching operations removes the need for that mechanism.
-Before extending a tool to handle edge cases, ask if you can narrow the requirements instead.
 
 Minimize features: add no feature or configurable behavior without an explicit requirement. Keep unspecified and adjacent policy fixed; do what was asked, no more.
 
 Require explicit input when omission could select the wrong identity, target, scope, or high-consequence action.
 Otherwise choose sensible defaults that best satisfy the requirements; unspecified details are delegated decisions.
+
+### Is the guarantee worth its cost?
+
+When a guarantee accounts for much of a design's complexity, check who introduced it,
+what the project requires, and what the user actually agreed to.
+Do this even when the cost accumulated over several individually reasonable decisions.
+An earlier answer may have called a guarantee required without establishing why.
+The user can agree on how to implement it without deciding it's worth the cost.
+
+For an optional guarantee, compare the whole design with and without it.
+Which parts could you remove together?
+For a required guarantee, keep the outcome fixed and compare ways to meet it.
+
+Suppose the more elaborate design works exactly as intended.
+What can the caller do that the simpler design wouldn't allow?
+Which failures does it prevent and which related failures remain possible?
+A partial improvement can be worthwhile.
+Weigh its value for the intended use against the full cost of implementing, understanding,
+reviewing, testing, and maintaining the design.
+Extra complexity can itself make a system less reliable.
+
+If the choice is still open, ask yourself, "Given everything I've learned, would I recommend
+adding this guarantee today?"
+Give that recommendation alongside the answer to the immediate question, even if the next
+step alone is cheap.
+Once the user accepts the trade-off, revisit it only if new evidence materially changes
+the comparison.
+In that case, explain what changed and what you now recommend before going further.
+See [resuming an interrupted import](references/simplicity-examples.md#resuming-an-interrupted-import)
+for a case where the benefit turns out to be small.
 
 ## Procedure
 
@@ -142,7 +173,7 @@ Establish whether the exclusion is intentional before accepting it or expanding 
 [Compare the whole operation](../coding-judgement/references/change-with-evidence.md#trace-a-proposed-change-through-actual-use)
 with what the user can do today, including any maintenance the proposal adds.
 Check the ownership, authorization, compatibility, storage, and supported-interface constraints needed to establish whether the direct route suffices.
-If it does, use step 2 to state the complete recommendation and stop; do not investigate resources or boundaries for an addition that is no longer needed.
+If it does, skip to step 2 to state the complete recommendation.
 Use the further inspection below only where it can resolve a remaining choice or establish a candidate's sufficiency.
 
 #### Inventory existing runtime resources
@@ -187,21 +218,30 @@ Source inspection may be enough to settle the question.
 ### 2. Challenge the hardest part and decide whether design is needed
 
 Compare the traced interaction with the proposed addition before elaborating the addition's interface or failure handling.
-Before introducing another input, identifier, persistent record, or protocol step, show a concrete case where that interaction fails a governing requirement.
+Before recommending another input, identifier, persistent record, or protocol step,
+show a concrete case where that interaction fails a governing requirement.
 If the comparison is unclear, use the [existing-operation example](references/simplicity-examples.md#start-with-the-existing-operation) to distinguish a missing capability from a preferred new interface.
+
+For a reproduced failure, trace what had to happen to produce it.
+Can supported use or the proposed implementation itself create those conditions?
+If the experiment assumes an additional fault, establish whether the requirements cover it
+before designing around it.
+
 Distinguish required behavior from optional guarantees introduced by the proposal.
 Name the hardest part of the proposed approach and the guarantee, distinction, or coordination that makes it hard.
 Ask whether the hard part can be removed while keeping required behavior, timing, and coverage fixed.
-If the simpler interaction meets the governing requirements, remove the extra mechanism instead of elaborating it.
-Otherwise retain it or find another approach; do not weaken the requirement without approval.
+If the simpler interaction meets the governing requirements, recommend it.
+Otherwise keep the mechanism or find another way to meet the requirement.
+Never weaken a requirement without approval.
 Keep speculative hardening outside the recommended interface.
 Make the decisive comparison visible in the recommendation, not just a claim that the chosen design is simpler.
 
-If an existing primitive or local change meets the governing requirements, report it as a complete recommendation and stop before subsystem mapping or boundary design.
+If an existing primitive or local change meets the governing requirements, report it as a
+complete recommendation and stop unless the user asked for further exploration.
 Show the traced path, decisive requirement comparison, required change, and verification limits.
 The recommendation must respect governing ownership, authorization, compatibility, and storage constraints; reuse must rely on a supported interface available to the intended consumer.
 If it is unclear whether that solution suffices, use the cheapest check whose result could change the decision rather than assuming a boundary design is needed.
-Continue through steps 3–6 only when a genuine architectural choice remains unresolved.
+Use steps 3 through 6 only for the remaining design questions.
 
 ### 3. Find useful boundaries
 

@@ -116,6 +116,10 @@ Copy the seed corpus first if the runner can modify it.
 If a change affects an existing [formal proof or model](../formal-verification/SKILL.md),
 check whether it still covers the changed behavior.
 
+If a bug slipped past the suite or you're adding or refactoring substantial tests, consider
+[mutation testing](../mutation-testing/SKILL.md) to check which mistakes the tests catch.
+Use a disposable copy and keep real data out of reach even if the altered code writes to the wrong place.
+
 Use [Testing with evidence](references/testing.md) to choose the test, establish the expected result,
 and check new or changed tests.
 Run them, investigate failures against the requirement, and rerun after repairs.

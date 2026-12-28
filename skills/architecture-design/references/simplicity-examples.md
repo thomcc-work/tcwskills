@@ -56,6 +56,36 @@ The simplification came from rejecting unrequested guarantees, not from making t
 For an advisory feature, distinguish delivering information from enforcing the recipient's response.
 An agent-selected guarantee is a candidate to discuss, not a governing requirement.
 
+## Resuming an interrupted import
+
+Suppose readers must see the last complete catalog if an import stops.
+The importer can build a replacement from the same source on each retry and publish it
+only when complete.
+The user asks about faster retries and agrees that saving the last row number sounds promising.
+
+A test kills the importer, deletes the partial catalog, then restarts it.
+The importer reads the saved row number and skips rows that are now missing.
+Check who can delete the partial catalog.
+If startup cleans it up, a process exit alone can trigger the bug.
+If only the test deletes it, the experiment hasn't shown that an ordinary restart loses rows.
+Even if the importer must handle that loss, it could discard the checkpoint and start over.
+
+To resume safely, the importer must match the checkpoint to the right input and partial catalog,
+keep it consistent with committed rows, and preserve those rows through cleanup.
+Now suppose loading rows takes two seconds and building the index takes a minute.
+The checkpoint can't save any of the indexing work.
+
+At this point, give a recommendation before designing a better checkpoint.
+
+> I'd restart from the source. Even perfect row checkpoints save at most two seconds per retry.
+> An interruption near the end of indexing still costs us almost a minute.
+> Starting over removes the checkpoint, the special cleanup rules, and the risk of skipping
+> rows due to a stale checkpoint. Readers still see the last complete catalog.
+
+If loading takes hours and interruptions are common, even partial progress may be worth saving.
+If the user requires completed batches to survive interruption, keep that guarantee.
+For example, check whether the importer can store progress in the same transaction as each batch.
+
 ## Inspect how much data the existing operation needs
 
 **Request:** Before writing a file, check whether an earlier checkpoint remains selectable by an existing patch splitter.

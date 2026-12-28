@@ -40,8 +40,9 @@ Run a small sample and [inspect what reached the assertions](generating.md#check
 Use implementation details to find inputs near cutoffs or to exercise a second implementation path.
 Keep the expected answer grounded in the contract.
 
-When a clean run is surprising, check that the test can fail.
+When a clean run is surprising, [check that the property can fail](../../mutation-testing/SKILL.md).
 In a disposable copy, try a plausible mistake such as skipping an update to a cached value.
+Isolate any side effects independently of the altered code.
 Did the generator reach that state? Did the test observe the stale result?
 A test that never asks for that value needs a different sequence.
 A test that reads the value but checks only for success needs a stronger assertion.

@@ -74,6 +74,11 @@ When a distinction matters to the answer, explain the practical consequence.
 Treat unexpected complexity as evidence that the approach may be wrong.
 Before adding persistent state, privileged infrastructure, or compatibility machinery,
 identify the requirement that makes it necessary.
+When a solution keeps growing, revisit the assumptions behind it.
+If several parts serve one guarantee, check who requires it and weigh their combined cost.
+If the cost or benefit differs substantially from what we expected, explain what the extra
+complexity buys, what remains unsolved, and what you recommend before going further.
+Preserve required outcomes when comparing alternatives.
 Trace a representative caller through the current and proposed behavior.
 If a motivating use case is awkward or impossible, reconsider the design and scope.
 When reviewing, distinguish existing limitations from regressions and check whether the

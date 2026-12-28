@@ -3,7 +3,8 @@
 ## Purpose
 
 Use these checks when it is unclear why a mechanism is needed, who will use it, or what must vary.
-Keep a mechanism only when it meets a current requirement, serves an independent consumer, addresses a reproduced failure, or satisfies a pre-existing hard constraint.
+Keep a mechanism only when it meets a current requirement, serves an independent consumer,
+addresses a reproduced failure the system must handle, or satisfies a pre-existing hard constraint.
 “Might be useful later” is insufficient.
 Ordinary local implementation and reuse with established independent consumers and a shared invariant need no extra procedure.
 These checks establish necessity, not approval to expand scope.
@@ -18,8 +19,10 @@ For reusable machinery, evaluate separately whether variation is required and wh
 
 ## Procedure
 
-For a speculative mechanism, identify the current requirement, reproduced failure, or hard constraint that needs it.
-If none exists, defer it and stop.
+For a speculative mechanism, identify the concrete need it serves.
+If the justification rests on a reproduced failure, show how the system can reach that state
+and what it must do in that case.
+If you can't establish a need, defer the mechanism and stop.
 If the justification needs no reusable machinery or configurable policy, report the smallest direct solution and stop.
 Otherwise, continue below.
 

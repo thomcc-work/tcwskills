@@ -115,7 +115,8 @@ to add to the maintained suite.
 - Do not mechanically update tests that assert implementation text, constants, or structure. When such a test breaks, identify the consumer-visible regression it prevents; replace it with a behavioral test, or delete it if no practical test protects that behavior. An existing test is not evidence that it is valuable.
 - For a new or changed test, name a realistic regression and a valid change the test must allow.
   Verify that the regression makes the test fail for the expected reason before keeping it.
-  Use the affected revision or introduce a plausible mistake in a disposable copy.
+  Use the affected revision or try a [plausible mistake](../../mutation-testing/SKILL.md) in a disposable copy.
+  Ensure the experiment stays isolated even if the altered code chooses the wrong destination.
   Distinguish reproducing a reported failure from showing that the test catches a related mistake.
   When expected values depend on mutable configuration or dependency behavior, exercise the valid
   change within the supported modes or explain why the contract fixes those values.

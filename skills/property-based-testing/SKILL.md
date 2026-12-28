@@ -74,6 +74,10 @@ Check destinations inherited from the environment too.
 - When earlier operations matter, [model the state and generate histories](references/stateful-testing.md).
 - For individual inputs and the arguments to each operation, [design and tune the generator](references/generating.md).
   Inspect the cases that reached each assertion. A passing count can hide a missing input class.
+- If you doubt the property would catch a plausible mistake, try
+  [mutation testing](../mutation-testing/SKILL.md) in a disposable copy.
+  Isolate side effects independently of the altered code.
+  Check whether this property detects the mistake even if another test already does.
 - For a failure, save the concrete input or history and the replay settings.
   Reduce it while preserving the same failure, then [check what went wrong](references/interpreting-failures.md).
 - When reviewing tests or finishing your own, use the [review checklist](references/reviewing.md).

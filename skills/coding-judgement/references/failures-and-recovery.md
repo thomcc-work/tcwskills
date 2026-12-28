@@ -67,6 +67,11 @@ sets a different value. If the override now wins, the fallback has changed which
 
 ## Partial failure and recovery
 
+When a test simulates an interruption, distinguish its effects from other changes the test makes.
+Check whether the system can reach the same state through its own writes, startup, or cleanup.
+If reaching it takes another fault, check what the caller is promised in that case.
+Detecting damage and stopping safely can be necessary even when automatic repair is optional.
+
 If you skip a failed step, what can the caller still conclude?
 A search can return matches from the files it read and identify a directory it couldn't open.
 It cannot conclude that no file in the tree matches.
@@ -98,7 +103,10 @@ ordering and counts. Never assume it is safe to unwind through the host.
 Before adding rollback, compensation, or cleanup branches, ask whether each completed step can remain valid.
 Ask whether persisted state can show the next unfinished step.
 Prefer a workflow whose repeated invocation converges on the requested result.
-Retain completed effects, resume incomplete work, and make already-complete steps no-ops.
+Preserve completed effects that must survive or that you can't safely repeat.
+For disposable intermediate results, compare starting over with the cost and risks of
+[saving progress](../../architecture-design/references/simplicity-examples.md#resuming-an-interrupted-import).
+When resuming, skip already-complete steps and continue unfinished work.
 This is stronger than retrying every command.
 A repeated effect is safe only when its identity and completion evidence prevent duplication, lost updates, or
 publishing incomplete state.

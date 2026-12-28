@@ -80,7 +80,12 @@ A growing corpus can reflect branches in the harness alone.
 
 If most cases stop early or coverage stalls,
 [trace a known example through the target](references/harness-design.md#find-what-the-run-misses).
-If useful cases reach the code but wrong results pass, strengthen the check.
+If cases reach the code, would the harness notice a wrong result?
+When in doubt, try [mutation testing](../mutation-testing/SKILL.md) in a disposable copy.
+Isolate side effects independently of the altered code.
+Replay the same inputs against a deliberately faulty implementation.
+If the harness accepts a wrong result, strengthen the check.
+
 Stop when the question is answered or the budget is spent.
 Report what ran, the limits, the behavior observed, and what remains untested.
 A clean run establishes only that those checks passed on the inputs tried.

@@ -349,8 +349,8 @@ Try a small, expected change. Would the next editor have to trace or modify unre
 
 ## Justify new mechanisms
 
-Require a current requirement, independent consumer, reproduced failure, or pre-existing hard constraint before
-adding machinery.
+Before adding machinery, identify a current requirement, an independent consumer, a pre-existing
+hard constraint, or a reproduced failure the system must handle.
 Compare the existing path and the smallest direct solution first.
 Treat every added process, container, network, daemon, cache, store, or lifecycle owner as a design change, even
 when it is easy to express in code.
