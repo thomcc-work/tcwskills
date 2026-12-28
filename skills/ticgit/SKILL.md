@@ -1,6 +1,5 @@
 ---
 name: ticgit
-disable-model-invocation: true
 description: >-
   Inspect or edit tickets in a local TicGit store the user selects. When asked to track a
   task there, keep its tickets current across repositories through verification.
