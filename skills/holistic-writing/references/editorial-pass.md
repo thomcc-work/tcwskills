@@ -123,8 +123,12 @@ Include descriptive names alongside IDs in reports and handoffs; a working link 
 Use the actual IDs for lookups and matching, even when reports display names.
 
 Write standalone text for readers who have not seen the conversation or planning notes.
-For commit messages and PR descriptions, explain the actual change and its reason;
-conversation-local task labels cannot replace that explanation.
+Explain the actual change and its reason in commit messages and PR descriptions.
+Never substitute conversation-local task labels for that explanation.
+
+For a potentially exploitable defect, explain the rule the change enforces.
+Omit concrete exploit details from commit messages, PR descriptions, and comments,
+even in internal repositories.
 
 #### Mnemonic reference labels
 

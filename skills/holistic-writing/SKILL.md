@@ -23,6 +23,10 @@ For external readers, use public examples and approved sources.
 Keep internal project names, private links, proprietary code, and customer data out of external
 drafts and research queries. Flag any essential detail that cannot be shared.
 
+For exploitable or plausibly exploitable defects, explain the error and the correction.
+Keep concrete exploit inputs, steps, and deployment details out of commit messages,
+pull request descriptions, and comments, including internal drafts.
+
 When another skill covers the requested writing or review, start there rather than running this workflow separately.
 Those skills link directly to the [shared editorial pass](references/editorial-pass.md) and say when to use it.
 An editorial-only request can start here when the skill for that type of text does not cover that review.

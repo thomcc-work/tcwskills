@@ -1,6 +1,7 @@
 # Language boundaries
 
-Read when parsing, scanning, encoding, serializing, emitting source, or building command arguments.
+Read when handling text, parsing, scanning, encoding, serializing, emitting source, or building
+command arguments.
 
 ## Define and recognize the accepted input
 
@@ -11,6 +12,17 @@ Recognize the complete input, including framing and any components that select a
 different meaning to a prefix accepted on its own.
 Reject malformed or unsupported input before starting the requested effect.
 Where another component interprets the result, check that both sides assign it the same meaning.
+
+## Handle text in the units the caller expects
+
+Assume user-supplied text can contain non-ASCII characters unless the contract guarantees ASCII.
+Check what a length, offset, or limit counts.
+A byte limit on a UTF-8 field and a limit on visible characters need different checks.
+Use examples where the counts differ, including a character formed with a combining mark.
+
+For localized output, follow the project's conventions for translation and formatting.
+Give translators complete messages so they can reorder values and handle plurals.
+Keep machine-readable formats stable across locales unless the format specifies otherwise.
 
 ## Check downstream interpretation and generated output
 

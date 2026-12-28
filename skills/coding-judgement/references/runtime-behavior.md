@@ -1,7 +1,7 @@
 # Runtime behavior
 
-Read when changing traversal, worklists, arithmetic, threads, callbacks, queues, concurrency, cancellation, or
-execution restrictions.
+Read when changing traversal, worklists, arithmetic, timing, measurements, threads, callbacks,
+queues, concurrency, cancellation, performance, or execution restrictions.
 
 ## Bound stack and deferred work
 
@@ -64,6 +64,11 @@ benchmarks, caches, queues, or configurable limits.
 
 ## Optimization and caching
 
+Estimate how much of the caller's total time or resource use the proposed change can save.
+If parsing takes 5 ms of a 100 ms request, even halving that time saves only 2.5 ms per request.
+Check how often the work runs under a representative load.
+Changing a design that repeats a query for every row may save more than tuning the query.
+
 Before optimizing or caching an operation, check whether the operation or intermediate representation can be eliminated.
 For cache keys, reuse, or invalidation changes, apply [Reuse and invalidation: equal for which
 observer?](data-and-effects.md#equal-for-which-observer) to data, diagnostics, errors, and refresh signals.
@@ -75,6 +80,12 @@ coordinates from lengths or durations.
 Bring coordinates to a common frame where the operation requires it; matching units alone do not establish matching
 origins.
 For example, compare an offset relative to a section's start with that section's length, not with its cumulative end.
+
+When a decision depends on a measurement, check how accurately the target hardware and
+platform can supply it.
+Account for clock resolution, drift, adjustments, or sensor error where they could change the result.
+For example, if two machines' clocks can disagree by a second, timestamps 10 ms apart
+don't tell you which event happened first.
 
 When choosing or rearranging a numerical calculation, check intermediate operations over the accepted input range.
 Algebraic equivalence does not establish equivalent behavior in the implementation's arithmetic.

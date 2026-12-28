@@ -162,6 +162,17 @@ express.
 Keep operator instructions and cross-component guarantees in their canonical documentation rather than duplicating
 them in comments.
 
+If a simplification has a significant limitation, explain why it's acceptable and when
+to reconsider it.
+Put that explanation beside the code when future maintainers will need it.
+For example, if a quadratic scan is cheap because the format allows only 16 entries, mention
+that bound beside the scan so a maintainer knows to revisit it if the format changes.
+If the reason only matters to someone reviewing the change, put it in the commit message.
+Describe a limit in user documentation only when it affects how people use the software.
+
+When a check addresses a potentially exploitable defect, explain the rule it enforces.
+Keep concrete exploit details out of code comments, including comments in tests and internal code.
+
 Read the comment on its own, without the prompt or the history of the patch.
 Would "use the same fallback here" tell a maintainer which failure is safe to ignore, or why?
 Keep the reason. Replace references to the conversation with the facts a reader needs.

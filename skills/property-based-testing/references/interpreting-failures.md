@@ -1,6 +1,10 @@
 # Interpreting property test failures
 
-Replay the original input or sequence from a clean starting state.
+For a possible security defect, start with
+[existing evidence and benign checks](../../coding-judgement/references/testing.md#verify-a-security-fix).
+Skip replay and reduction if they would recreate an exploit just to confirm the failure.
+
+When replay is appropriate, start with the original input or sequence in a clean state.
 Keep the revision, seed, and settings, but also save the concrete case.
 Changing the generator can change what a seed produces.
 If a failure depends on earlier trials, capture that history and check for leaked state.

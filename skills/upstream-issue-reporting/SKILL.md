@@ -22,7 +22,13 @@ of external queries, drafts, and attachments. This also applies to private vendo
 Search with public API names, documented behavior, and errors from public releases.
 For example, search for the public driver and error code instead of pasting a production trace.
 
-Build a standalone example from public interfaces and synthetic data.
+For an exploitable or plausibly exploitable defect, check the project's security reporting
+instructions before searching for duplicates or drafting a report.
+Describe the error and general impact without concrete exploit details, even in private comments.
+Skip any reproduction steps below that would require constructing, running, or disclosing an exploit.
+If a template calls for those details, explain the omission to the user.
+
+Build a standalone example from public interfaces and synthetic data when safe.
 If a private change matters, describe its observable effect only when that is safe to disclose.
 If the issue can't be explained safely, keep the evidence internal and tell the user what
 prevents an external report. Permission to file an issue does not clear its contents for release.
@@ -92,7 +98,8 @@ For remote source, use the repository's web interface or a temporary clone, acco
 Incorporate the user's latest corrections and experiments.
 Track whether each result came from the user, an agent-run check, or source inspection.
 Distinguish goals and reported experience from verification.
-Describe agent-run checks with their commands, reproducers, and captured results; never say the user ran them.
+Describe agent-run checks with shareable commands, examples, and results.
+Never say the user ran them.
 Do not present proposed steps as completed checks or invent commands, logs, environment details, or successful tests.
 A source defect does not prove a runtime reproduction.
 Explain relevant deviations from public releases and results of prior attempts within the disclosure limits above.

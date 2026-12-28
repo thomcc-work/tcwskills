@@ -19,9 +19,14 @@ the document first. Look for a parser that accepts that language and exposes the
 Search by behavior and data shape. Keep proprietary code and internal names out of external queries.
 Check the standard library and runtime, current dependencies, and existing
 local helpers and their callers. For parsers or writers, check [which component interprets the
-data](../coding-judgement/references/language-boundaries.md). Consider a small maintained dependency if those options fall short.
-A direct `map` or `filter` needs no search. A heavy dependency for a tiny operation can cost more than a small,
-correct local implementation.
+data](../coding-judgement/references/language-boundaries.md).
+A direct `map` or `filter` needs no search.
+
+If existing options fall short, consider adding a maintained library.
+Give established implementations extra weight for tasks that are difficult to get right.
+For a complex file format, weigh the cost of handling edge cases and future format changes
+against the cost of the dependency.
+A small local implementation can still be cheaper for a simple operation.
 
 ## Verify the fit
 
@@ -29,6 +34,10 @@ Check the supported interface and runtime requirements of the version the projec
 In the checker example, the parser has to expose its span to *this caller*. A public API in the underlying
 library does not make a tool's private modules public. If using the result requires a downstream patch, access
 to private implementation details, or a fork, include the maintenance cost when weighing that option.
+
+Among suitable libraries, prefer one already in the dependency tree, even transitively.
+Check that the library supports independent callers.
+A helper package maintained solely for its parent library may change in lockstep with it.
 
 For a dependency change, use [dependency review](../dependency-review/SKILL.md) and the project's package manager.
 When implementing, use the selected solution in place of parallel implementations of the same operation.

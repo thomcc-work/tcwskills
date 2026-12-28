@@ -78,7 +78,10 @@ Check destinations inherited from the environment too.
   [mutation testing](../mutation-testing/SKILL.md) in a disposable copy.
   Isolate side effects independently of the altered code.
   Check whether this property detects the mistake even if another test already does.
-- For a failure, save the concrete input or history and the replay settings.
+- If a failure suggests a security defect, prefer
+  [benign checks](../coding-judgement/references/testing.md#verify-a-security-fix).
+  Avoid replaying or reducing an exploit just to confirm the failure.
+- For other failures, save the concrete input or history and the replay settings.
   Reduce it while preserving the same failure, then [check what went wrong](references/interpreting-failures.md).
 - When reviewing tests or finishing your own, use the [review checklist](references/reviewing.md).
   Run the tests you wrote. Report what they exercised, any failures, and limits on the result.

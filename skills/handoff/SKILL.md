@@ -47,9 +47,12 @@ Omit secrets, personal information, and unrelated conversation.
 
 ## Deliver the note
 
-Return the Markdown in the response by default.
-If the user requests a file, use the requested path or a private temporary file outside the checkout.
-Verify the saved text and return the path. Mention when a temporary file can disappear.
+- Honor an explicit request for inline text or a particular path.
+- Otherwise, use the user's configured local directory for handoffs.
+- Without a configured directory, return the Markdown inline by default.
+  If the user asked for a file, use a private temporary file outside the checkout.
+
+For a file, verify the saved text and return the path. Mention when a temporary file can disappear.
 If saving fails, return the note inline and explain why.
 
 That completes the handoff.

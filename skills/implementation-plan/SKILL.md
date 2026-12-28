@@ -74,7 +74,10 @@ before running `ti`. Even `ti list` can create a store.
    For proposed commits, give an imperative subject and verification that passes at that point; use `commit-quality` for commit boundaries and messages.
    Land tests with their behavior; keep preparatory refactors independently justified and behavior-preserving.
    Group related changes in commits. Add fixtures or components only when the work itself needs them.
-7. **Record only the missing implementation detail.** Return the plan in the response or the requested document.
+7. **Record only the missing implementation detail.** Use the destination the user requested.
+   Otherwise, use their configured local destination for plans.
+   If none is configured, return the plan in the response.
+   If saving fails, return the plan inline and explain why.
    Save the plan to a ticket only when the user asks and the tracker and ticket are clear.
    Tracking the task in TicGit does not by itself authorize replacing its description with the plan.
    Updating one work item does not authorize filing its subtasks or changing related items.
@@ -101,7 +104,7 @@ Default to a compact plan containing:
 
 Put storage, lifecycle, and compatibility details beside the contract or step they constrain.
 Add separate sections only when they make the implementation easier to follow; the above is not a mandatory heading template.
-Return a concise proposal in the requested format and location, following repository conventions.
+Use the requested format and follow repository conventions.
 Separate docs from behavior only when repository practice or generated output warrants it.
 
 ## Constraints

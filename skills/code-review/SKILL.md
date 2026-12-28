@@ -16,6 +16,11 @@ Use the version under review for any surrounding code you inspect or tests you r
 If a test writes data, verify that it targets disposable files and services before running it.
 For a narrow question, inspect only what settles it, answer directly, and stop.
 
+For a suspected security defect, start with existing evidence and code inspection.
+Avoid building or running an exploit to confirm a finding.
+Explain the error, general impact, and correction in review comments.
+Omit concrete exploit details even in internal reviews.
+
 ## Which versions are you reviewing?
 
 Use the scope the user requested, including any limits on files or revisions.
@@ -92,7 +97,8 @@ project completes before the lock is released.
 
 Answer the user's question first.
 Lead with the findings that affect whether to take the change as written.
-For each, give the location, triggering conditions, consequence, and smallest useful correction or check.
+For each, give the location, consequence, and smallest useful correction or check.
+Explain the triggering conditions as precisely as you can without disclosing exploit details.
 Separate problems that need fixing now from optional follow-ups.
 Say what the change accomplishes and whether the evidence supports taking it.
 If nothing material is wrong, say so and state what you verified.

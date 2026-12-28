@@ -13,6 +13,9 @@ description: >-
 Apply [decision authority](../coding-judgement/references/change-with-evidence.md#decision-authority)
 when establishing why the dependency is needed.
 
+When comparing suitable libraries, prefer one already in the dependency tree.
+For a transitive dependency, [check that it supports independent callers](../use-a-library/SKILL.md#verify-the-fit).
+
 For review-only work, inspect available evidence and recommend whether to proceed.
 Do not add, install, pin, or vendor dependencies unless those changes are also authorized.
 Report checks that would require those changes as unperformed.
@@ -21,6 +24,10 @@ An implementation task that reasonably requires a dependency authorizes adding i
 within the user's and repository's constraints.
 When making an authorized change, add dependencies through the owning component's existing package manager.
 Obtain external tools and artifacts through the repository's existing installation or image mechanism.
+
+If a component starts using a transitive dependency, declare it as a direct dependency so
+the build still works if its parent drops it.
+Check whether the declaration changes the selected version or enabled features.
 
 Do not introduce a package manager or installation mechanism solely for one dependency.
 Ask first when the owning component has none.

@@ -12,7 +12,9 @@ Suppose a failed update must leave the old value readable.
 If the implementation skipped the restore step but still returned the error, a test that checked
 only the error would pass.
 
-- If you only need to reproduce a known regression,
+- For a possible security defect, avoid recreating an exploit.
+  Start with [existing evidence and benign cases](../coding-judgement/references/testing.md#verify-a-security-fix).
+- If you only need to reproduce an ordinary regression,
   [test the affected revision](../coding-judgement/references/testing.md#design-useful-regression-tests).
 - To review a report, check which revision, mutations, commands, and tests produced it.
   [Interpret the evidence](#interpret-the-results) and flag any missing information that limits the conclusions.
@@ -23,7 +25,8 @@ only the error would pass.
 ## Choose what to challenge
 
 Pick a requirement and the smallest part of the change or component that implements it.
-If a bug escaped the suite, start with the reproducer and look for related mistakes the same tests might miss.
+If a bug escaped the suite, start with a safe regression case and look for related mistakes
+the same tests might miss.
 For each mistake you propose, predict what a caller would observe.
 Try shifting a boundary, dropping a field during serialization, or omitting a required effect.
 

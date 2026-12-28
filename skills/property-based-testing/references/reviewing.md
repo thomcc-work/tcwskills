@@ -1,7 +1,10 @@
 # Reviewing Property-Based Tests
 
-Review the requested tests, not every public API. For each issue, quote the code,
-state the contract or evidence it violates, and suggest the smallest repair.
+Review the requested tests, not every public API.
+For each issue, quote the code, state the contract or evidence it violates, and suggest the
+smallest repair.
+If quoting a test would disclose concrete exploit details, give the location and describe
+the violated rule instead.
 Distinguish a demonstrated blind spot from an unverified coverage concern; severity
 comes from the affected behavior, not a fixed ranking of assertion styles.
 
@@ -40,8 +43,9 @@ comes from the affected behavior, not a fixed ranking of assertion styles.
   bug. A panic expectation is legitimate only when that is the required behavior.
 - **Budget and replay:** choose case counts and time limits for the cost and input
   space; neither a small count nor a disabled per-case deadline is inherently
-  wrong. Preserve seeds or concrete failing inputs and check that cases execute
-  through the intended test route. An ignored or skipped test is not a pass.
+  wrong. Preserve seeds or concrete failing inputs, preferring
+  [benign cases](interpreting-failures.md) for possible security defects.
+  Check that cases execute through the intended test route. An ignored or skipped test is not a pass.
 
 For substantial suites, consider a
 [fresh review for missing properties](exploration.md#derive-the-property-independently).

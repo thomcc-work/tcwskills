@@ -55,6 +55,8 @@ A sequential history alone cannot establish what happens under concurrent access
 Generate operations as data so you can print, replay, and remove steps.
 If later operations need a handle created earlier, use a symbolic name or choose from the live
 handles in the model. Resolve the same choice for both implementations.
+For a possible security defect, [check the rule with a benign sequence](interpreting-failures.md)
+where practical. Avoid recreating an exploit just to reduce the case.
 When shrinking, recheck that the shorter sequence is legal and still fails for the same reason.
 Dropping the create step and getting "unknown handle" doesn't reproduce a wrong read.
 Save the reduced operations and their arguments, including any choices needed to replay them.

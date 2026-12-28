@@ -5,13 +5,27 @@ check a result.
 For [independent property design](../../property-based-testing/references/exploration.md),
 derive the properties from the public interface and caller requirements before reading the
 implementation or tests.
-When writing tests, follow the surrounding tests if the repository has a suitable pattern.
+Follow existing test patterns and reuse the project's fixtures, helpers, and runners when
+they suit the behavior under test.
+
+## Verify a security fix
+
+For exploitable or plausibly exploitable defects, start with the available evidence and inspect
+how the code enforces the required behavior.
+Prefer a benign test that exercises the same rule at the relevant boundary.
+For example, check how a URL builder encodes ordinary text that needs escaping.
+A test of the builder alone leaves open whether every caller uses it.
+
+When the checks below call for a reproducer or saved input, use the benign case where practical.
+Avoid constructing or running an exploit just to demonstrate the original failure.
+Distinguish what inspection and tests establish from what remains unverified.
 
 ## Review a system and its tests
 
 For code, APIs, prompts, policies, and workflows, look for required behavior with no test and
-tests that enforce a rule the specification leaves open. Before attributing a failure to a patch, check the same trigger on its base revision. Did
-the patch introduce the failure, change its trigger or consequence, or leave it as it was?
+tests that enforce a rule the specification leaves open.
+Before attributing a failure to a patch, check how the base revision handles the same case.
+Did the patch introduce the failure, change its trigger or consequence, or leave it as it was?
 In the finding, say what you reproduced, what you established by reading the code, and what
 remains uncertain. A review can report a missing case without editing tests or accepting a new
 snapshot. Follow the [test isolation rules](#isolate-and-register-tests) when running either version.
@@ -107,20 +121,32 @@ describes the original payload. Use obvious placeholders for unrelated details.
 
 ### Design useful regression tests
 
-You can explore a suspected gap without knowing a failing case in advance.
-Keep temporary experiments isolated. Apply the following checks when deciding which tests
-to add to the maintained suite.
+You can explore what the tests might miss without knowing a failing case in advance.
+Keep temporary experiments isolated.
+
+When deciding what to keep, ask what confidence each test adds.
+Tests that cover the same code can explore different inputs, check results independently,
+exercise different layers, or make failures easier to diagnose.
+A fixed example can protect a known boundary while a property test explores related inputs.
+Avoid repeating the same check under equivalent conditions without a reason.
+
+Apply these checks to tests you plan to maintain.
+For [security fixes](#verify-a-security-fix), prefer benign cases in place of direct exploit inputs.
 
 - Tests should give confidence to change the code: catch behavior that differs from what the consumer requires while permitting refactoring. Do not mirror implementation constants in tests.
 - Do not mechanically update tests that assert implementation text, constants, or structure. When such a test breaks, identify the consumer-visible regression it prevents; replace it with a behavioral test, or delete it if no practical test protects that behavior. An existing test is not evidence that it is valuable.
 - For a new or changed test, name a realistic regression and a valid change the test must allow.
-  Verify that the regression makes the test fail for the expected reason before keeping it.
-  Use the affected revision or try a [plausible mistake](../../mutation-testing/SKILL.md) in a disposable copy.
+  Verify the test fails for the expected reason on the affected revision or with a
+  [plausible mistake](../../mutation-testing/SKILL.md) in a disposable copy.
+  If that would require an exploit, explain what you could verify and what remains uncertain.
   Ensure the experiment stays isolated even if the altered code chooses the wrong destination.
   Distinguish reproducing a reported failure from showing that the test catches a related mistake.
   When expected values depend on mutable configuration or dependency behavior, exercise the valid
   change within the supported modes or explain why the contract fixes those values.
-- When a reported bug escapes passing tests, identify the aspect of the input, action sequence, or assumption about expected behavior that the tests missed or got wrong. Update the corresponding table of cases, generator, or oracle and retain the concrete regression; adding only the failing example does not address the testing gap.
+- When a reported bug escapes passing tests, identify what they missed about the input,
+  action sequence, or expected result.
+  Keep a regression that catches the mistake and repair the gap in the table of cases,
+  generator, or oracle that let it through.
 - When several conditions determine acceptance, selection, or a lifecycle transition, build a small decision table from the requirements. For each independently significant condition, include two feasible cases that differ only in that condition and produce the required difference in observable behavior. Record coupled or infeasible combinations. Add interaction cases justified by the contract or observed failures; independent-condition pairs do not establish interaction coverage. Derive expected results independently of the implementation. The table can live in parameterized test cases; no separate artifact is required. This checks the declared decision model, not instrumented code coverage.
 
 ## Consumer and integration boundaries
@@ -191,7 +217,9 @@ to add to the maintained suite.
 - When the user rejects a design, stop implementation that depends on it; continue independent authorized work.
   Restate which component is responsible for what under the revised design before resuming dependent implementation.
 - When claiming that a change fixes an observed failure, compare baseline and candidate from the same pre-failure state.
-  Verify that the baseline reproduces the failure and judge improvement by observable behavior.
+  For [security fixes](#verify-a-security-fix), compare the behavior you can check safely.
+  Otherwise verify that the baseline reproduces the failure.
+  Judge improvement by observable behavior.
   Identify other differences that could explain the result, including test setup, dependencies, model versions, and randomness.
 
 ## Review and workflow routes

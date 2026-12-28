@@ -92,7 +92,13 @@ A clean run establishes only that those checks passed on the inputs tried.
 
 ## Replay and reduce failures
 
-Preserve the original input, revision, build options, runner settings, and replay command.
+For a potentially exploitable failure, prefer a
+[benign regression test](../coding-judgement/references/testing.md#verify-a-security-fix).
+Avoid replaying, minimizing, or committing an exploit just to demonstrate the bug.
+Report any limits on what you verified.
+
+For ordinary failures, preserve the original input, revision, build options, runner settings,
+and replay command.
 Replay the input on its own from a clean start.
 If the failure depends on earlier cases, investigate shared state and retain the necessary history.
 Use the runner's minimizer when available, or simplify the input by hand.
@@ -100,7 +106,8 @@ Verify that the reduced input produces the same failure for the same reason.
 
 [Check the expectation and setup](../property-based-testing/references/interpreting-failures.md)
 before attributing a discrepancy to the implementation.
-When a fix is in scope, verify the reduced case before and after the fix, then rerun the target.
+When a fix is in scope, compare the safe regression case before and after the fix,
+then rerun the target.
 When adding tests, keep a small, readable regression or a useful corpus entry with a check
 that runs in the project's test suite. Apply the
 [regression criteria](../coding-judgement/references/testing.md#design-useful-regression-tests).

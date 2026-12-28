@@ -1,8 +1,12 @@
 # Exploring behavior with property tests
 
 Use this procedure when the task is to look for mistakes or strengthen confidence in a subsystem.
-For a known failure, first reproduce it directly.
-A regression test built around that input shows you can detect the known failure.
+For a possible security defect, prefer
+[checking the rule](../../coding-judgement/references/testing.md#verify-a-security-fix)
+with a benign example. Avoid recreating an exploit.
+For other known failures, first reproduce the failure directly.
+
+A regression test shows whether you can detect the error on the chosen input.
 To assess how well a generator explores the wider problem, run it without supplying that example.
 
 ## Derive the property independently
@@ -56,8 +60,9 @@ runs out. Describe any remaining gaps.
 ## Decide what to keep
 
 [Investigate each failure](interpreting-failures.md) before reporting a defect.
-For a confirmed bug, turn the smallest useful reproducer into an ordinary regression test
-when edits are in scope. Verify it fails on the original behavior and passes after any authorized fix.
+For a confirmed bug, keep a small regression test when edits are in scope.
+Prefer a benign case that exercises the same rule for a security fix.
+Where safe, verify it fails on the original behavior and passes after any authorized fix.
 Keep a generator when it protects a broader class of behavior at reasonable maintenance and runtime cost.
 Leave one-off experiments and temporary dependencies out of the patch.
 Follow the [regression criteria](../../coding-judgement/references/testing.md#design-useful-regression-tests)

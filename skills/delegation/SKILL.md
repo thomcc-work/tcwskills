@@ -73,6 +73,13 @@ Split the outcome only when independent execution saves time, independent eviden
 ownership or capability constraints require separate workers.
 The parent remains responsible for coordination and integration.
 
+If the work proves substantially more expensive or risky than expected, the worker pauses
+the affected implementation and tells the parent what changed.
+The parent pauses other assignments that depend on the same approach and reassesses
+whether the benefit still justifies the cost.
+Continue independent work within its existing scope.
+Resolve any decision that needs the user's approval before resuming the affected work.
+
 Workers editing separate files can still depend on the same interface.
 Reuse settled contracts and [resolve open choices](references/shared-contracts.md)
 before assigning implementation that depends on them.

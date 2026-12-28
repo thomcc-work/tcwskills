@@ -48,6 +48,11 @@ that question. For a workflow change,
 If an implementation choice changes what someone must do by hand,
 [walk through that work](../ux-design/SKILL.md#work-through-the-task) while the choice is still open.
 
+For a bug fix, trace the reported failure to the code responsible for the broken behavior.
+Check which other callers and entry points can encounter the same defect.
+If they rely on the same rule, fix it where that rule belongs and verify the affected paths.
+A caller with a different contract may need a different result.
+
 When reviewing a proposed guarantee, ask who needs it and why.
 Before recommending additional machinery to make a guarantee hold, check whether the requirements
 call for that guarantee in the first place.
@@ -72,8 +77,8 @@ Create and test new helpers before switching live callers to them.
 A local variable rename needs only the guidance above and ordinary verification. A fallback for a configuration
 value may need two checks. What counts as a missing value? Which failures permit using a default?
 
-- [Language boundaries](references/language-boundaries.md) covers parsing, hand scanning, encoding, generated
-  source, shell scripts, and arguments another program interprets.
+- [Language boundaries](references/language-boundaries.md) covers parsing, hand scanning, Unicode,
+  localization, encoding, generated source, shell scripts, and arguments another program interprets.
 - [Data and effects](references/data-and-effects.md) covers shared records, options and defaults, schemas,
   equality, cache invalidation, and which component can access the environment or change state. Use it to follow
   permissions across trust boundaries and to check what must be validated before anything changes.
@@ -88,8 +93,9 @@ value may need two checks. What counts as a missing value? Which failures permit
 - [Code structure](references/code-structure.md) covers function names and arguments, constructors,
   control flow, helpers, macros, modules, file organization, and comments.
   Use it for changes to public interfaces, resource ownership, and failures between components.
-- [Runtime behavior](references/runtime-behavior.md) covers traversal, growing worklists, numerical bounds,
-  concurrency, cancellation, caching, and restrictions on what code can do in a given execution context.
+- [Runtime behavior](references/runtime-behavior.md) covers traversal, growing worklists, numerical
+  bounds, clocks and measurements, concurrency, cancellation, optimization, caching, and restrictions
+  on what code can do in a given execution context.
 - [Use a library](../use-a-library/SKILL.md) helps find existing solutions before implementing nontrivial logic
   such as parsing, directory traversal, date handling, or retry and backoff.
 - [Architecture design](../architecture-design/SKILL.md) covers unsettled subsystem responsibilities and contracts,
@@ -100,6 +106,10 @@ value may need two checks. What counts as a missing value? Which failures permit
 For tests and probes that change state, check where they'll write, including destinations set by
 inherited environment variables.
 Use disposable files and services unless a change to real state is both necessary and explicitly authorized.
+
+For a possible security defect, [check the required behavior](references/testing.md#verify-a-security-fix)
+without constructing or running an exploit just to reproduce it.
+Prefer benign test cases where practical.
 
 When choosing how to test a change, identify a plausible wrong result and an input that would reveal it.
 If one rule covers many inputs or interacting operations, prefer a bounded

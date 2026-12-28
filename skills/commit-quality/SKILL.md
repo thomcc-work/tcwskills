@@ -34,7 +34,14 @@ For example, `git show --color-moved=blocks REV` highlights relocated test bodie
 reviewer can focus on how the new modules register those tests.
 If a filter omits moved lines entirely, warn that populated modules can look empty.
 
-For bug fixes, explain how the cause leads to the symptom. For tests, say what regression they would have caught. For security changes, state who or what gains or loses permission to do what, and why the checks that enforce those permissions remain sufficient. Mention verification when it establishes something durable and non-obvious, such as reproducing a bug in production, a migration result, a compatibility limit, or a test environment that future readers might otherwise assume was covered.
+For bug fixes, explain how the cause leads to the symptom.
+For tests, say what regression they would have caught.
+For permission changes, say who gains or loses which permission and how the checks enforce it.
+For exploitable or plausibly exploitable defects, describe the error and the guarantee restored.
+Keep concrete exploit details out of commit messages, including in internal repositories.
+
+Mention verification when it establishes something durable and non-obvious, such as a migration
+result, a compatibility limit, or a test environment that future readers might assume was covered.
 
 Before committing, inspect the complete diff. Then write the message to describe the finished change.
 

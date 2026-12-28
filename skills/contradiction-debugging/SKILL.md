@@ -81,8 +81,11 @@ When tests pass while the reported failure persists, identify what the tests rep
 assume at the disputed boundary.
 Passing component tests do not establish that their composition works, and a test written around a
 proposed fix does not by itself explain the incident.
-Trace the failing operation before extending the fix; reproduce the failure on the unchanged
-implementation when feasible.
+Trace the failing operation before extending the fix.
+For a possible security defect, start with
+[existing evidence and benign checks](../coding-judgement/references/testing.md#verify-a-security-fix).
+Avoid creating or running an exploit for local reproduction.
+For other defects, reproduce the failure on the unchanged implementation when feasible.
 
 Bound instrumentation by target, fields, event count or duration, and cleanup condition.
 Collect the distinguishing data rather than entire transcripts or credentials by default.

@@ -37,6 +37,9 @@ shows how `fuzz_mutator!` differs from generating values with `Arbitrary`.
 
 ## Inspect, replay, or explore
 
+For potentially exploitable failures, prefer a benign check over replaying or minimizing an
+exploit. Follow the [failure guidance](../SKILL.md#replay-and-reduce-failures) before using these commands.
+
 The examples assume a target named `wrap`, a saved file `case.bin`, and a writable
 copy of its corpus in `corpus-copy/`.
 By default, cargo-fuzz writes artifacts and profiles under `fuzz/artifacts/` and
