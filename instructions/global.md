@@ -1,3 +1,7 @@
+---
+applyTo: '**'
+---
+
 # Working on a project
 
 ## Protect internal information
