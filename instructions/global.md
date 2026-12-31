@@ -67,6 +67,18 @@ For example, a request to add a plan to one item does not authorize creating chi
 changing status, or posting the plan elsewhere.
 If the requested destination is unavailable, report what remains unsaved. Never substitute another tracker.
 
+## Temporary worktrees
+
+After merging, clean up temporary worktrees you or your subagents created for that task
+before reporting completion. Leave pre-existing worktrees alone.
+Confirm all the work landed on the intended branch and nobody is still using the worktree.
+Check for uncommitted changes, including untracked and ignored files.
+Keep the worktree if cleanup could discard anything beyond disposable task outputs.
+
+Run `git worktree remove <path>` from another checkout.
+Don't force removal or delete branches as part of cleanup.
+If you leave a task worktree behind, tell me its path and why.
+
 ## Local tickets
 
 Use TicGit only when I select it and identify one existing local store for the task.
